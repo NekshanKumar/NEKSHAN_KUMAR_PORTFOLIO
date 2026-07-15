@@ -26,21 +26,21 @@ const sendEmail = (e) => {
       <MdOutlineEmail className="contact_option-icon"/>
          <h4>Email</h4>
          <h5>nekshan.kumar7@gmail.com</h5>
-         <a href="mailto:nekshan.kumar7@gmail.com" target="_blank"> Send The Message</a>
+         <a href="mailto:nekshan.kumar7@gmail.com" target="_blank" rel="noopener noreferrer"> Send The Message</a>
       </article>
 
       <article className="contact_option">
       <FiInstagram className="contact_option-icon"/>
          <h4>Instagram</h4>
          <h5>Niks Rajput</h5>
-         <a href="https://m.me/niks_rajput_7/" target="_blank"> Send a message</a>
+         <a href="https://m.me/niks_rajput_7/" target="_blank" rel="noopener noreferrer"> Send a message</a>
       </article>
 
       <article className="contact_option">
       <BsWhatsapp className="contact_option-icon"/>
          <h4>WhatsApp</h4>
          <h5>+916005086942</h5>
-         <a href="https://api.whatsapp.com/send?phone=+916005086942" target="_blank"> Send The Message</a>
+         <a href="https://api.whatsapp.com/send?phone=+916005086942" target="_blank" rel="noopener noreferrer"> Send The Message</a>
       </article>
     </div>
       {/*---END OF CONTACT OPTIONS----*/}
