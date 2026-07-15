@@ -2,7 +2,7 @@ import React from 'react';
 import './About.css';
 import ME from '../../assets/niks.jpeg';
 import { FaAward } from 'react-icons/fa';
-import { FiUsers } from 'react-icons/fi';
+import { FaBuilding } from 'react-icons/fa';
 import { VscFolderLibrary } from 'react-icons/vsc';
 
 const About = () => {
@@ -21,31 +21,31 @@ const About = () => {
             <article className="about_card">
               <FaAward className='about_icon' />
               <h5>Experience</h5>
-              <small>2 Years</small>
+              <small>3+ Years</small>
             </article>
             <article className="about_card">
-              <FiUsers className='about_icon' />
-              <h5>Clients</h5>
-              <small>7 Clients</small>
+              <FaBuilding className='about_icon' />
+              <h5>Companies</h5>
+              <small>3 Companies</small>
             </article>
             <article className="about_card">
               <VscFolderLibrary className='about_icon' />
               <h5>Projects</h5>
-              <small>12 Projects Completed</small>
+              <small>11+ Projects Completed</small>
             </article>
           </div>
           <p>
-            Hi, I’m <b>Nekshan Kumar</b>, a dedicated Frontend Developer with 2 years of experience in building intuitive, high-performance web applications. I’ve worked extensively on SaaS-based projects delivering innovative solutions tailored to user needs.
+            I’m <b>Nekshan Kumar</b>, a Frontend Engineer with 3+ years of experience architecting and delivering scalable, high-performance web applications across the pharmaceutical, HR, and fintech domains. I currently serve as a <b>Team Lead</b> at Wealthmax Financial Advisory, where I drive frontend architecture, mentor developers, and own the delivery of complex, multi-tenant SaaS products.
           </p>
           <ul>
-            <li>Developed scalable and user-friendly interfaces using <b>React.js</b> and <b>Next.js</b>.</li>
-            <li>Integrated microservices and <b>RESTful APIs</b> for efficient data handling and real-time updates.</li>
-            <li>Implemented adaptive and responsive designs, ensuring seamless functionality across devices.</li>
-            <li>Incorporated AI-driven features into products to enhance user experience and automation.</li>
-            <li>Collaborated with cross-functional teams to deliver projects aligning with business goals.</li>
+            <li>Built enterprise-grade SaaS platforms and ATS systems using <b>React.js</b>, <b>Next.js</b>, and <b>Angular</b>.</li>
+            <li>Architected multi-tenant, microservices-based applications with SSR and real-time capabilities.</li>
+            <li>Integrated <b>AI-driven</b> features — resume parsing, expense-fraud detection, and automated interviews.</li>
+            <li>Engineered responsive, accessible, and performance-optimised interfaces across all device sizes.</li>
+            <li>Led cross-functional teams to translate business requirements into reliable, maintainable products.</li>
           </ul>
           <p>
-            I am passionate about creating impactful digital experiences, combining modern technologies with innovative ideas to solve complex challenges.
+            I’m passionate about building impactful digital experiences — pairing modern engineering practices with clean, maintainable architecture to solve real-world business challenges at scale.
           </p>
           <a href="#contact" className='btn btn-primary'>Let's Talk</a>
         </div>

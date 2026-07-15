@@ -1,51 +1,83 @@
 .portfolio_container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.portfolio_group-title {
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    border-left: 3px solid var(--color-primary);
+    padding-left: 0.8rem;
+}
+
+.portfolio_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2.5rem;
+    gap: 1.5rem;
 }
 
 .portfolio_item {
     background: var(--color-bg-varient);
-    padding: 1.3rem;
-    border-radius: 3rem;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
     border: 1px solid transparent;
     transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
 }
 
 .portfolio_item:hover {
-    border-radius: var(--color-primary-varient);
     background: transparent;
+    border-color: var(--color-primary-varient);
+    cursor: default;
 }
 
-.portfolio_item-image {
-    border-radius: 1.5rem;
-    overflow: hidden;
-}
-
-.portfolio_item h3 {
-    margin: 1.2rem 0 2rem;
-}
-
-.portfolio_item-cta {
+.portfolio_item-head {
     display: flex;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.portfolio_item-head h4 {
+    color: var(--color-white);
+}
+
+.portfolio_badge {
+    font-size: 0.7rem;
+    color: var(--color-bg);
+    background: var(--color-primary);
+    padding: 0.15rem 0.6rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.portfolio_tech {
+    font-size: 0.8rem;
+    color: var(--color-primary);
+}
+
+.portfolio_item p {
+    font-size: 0.9rem;
+    color: var(--color-light);
+    text-align: justify;
 }
 
 /* -----   MEDIA QUERIES (TABLETS) ------*/
-
 @media screen and (max-width: 1024px) {
-  .portfolio_container{
-    grid-template-columns: 1fr 1fr;
-    gap: 1.2rem;
-  }
+    .portfolio_grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2rem;
+    }
 }
 
 /* -----   MEDIA QUERIES (SMALL DEVICES) ------*/
-
 @media screen and (max-width: 600px) {
-    .portfolio_container{
+    .portfolio_grid {
         grid-template-columns: 1fr;
         gap: 1.2rem;
-      }
+    }
 }

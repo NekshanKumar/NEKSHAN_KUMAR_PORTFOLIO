@@ -9,88 +9,87 @@ const Services = () => {
 
       <div className="services_container">
 
-      {/*-----UI/UX DESIGN------*/}
+      {/*-----FRONTEND ENGINEERING------*/}
 
         <article className="service">
           <div className="service_head">
-            <h3>UI/UX Design</h3>
+            <h3>Frontend Engineering</h3>
           </div>
           <ul className='service_list'>
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Customer interactions, study, and analysis of company branding through creative briefs.</p>
+              <p>Building scalable, production-grade web applications in React.js, Next.js, and Angular.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Creation of mock-up designs by using UI tools that simulate actions and pre-visualize the reactions.</p>
+              <p>Designing modular, component-driven architectures that stay maintainable as products grow.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Help visualize the interaction patterns and interface behaviors.</p>
+              <p>Delivering responsive, accessible, and performance-optimised interfaces across every device.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Analyze and offer insights for the usability of the features and overall project.</p>
+              <p>Integrating RESTful APIs and real-time data (SignalR / WebSockets) for live, dynamic experiences.</p>
             </li>
           </ul>
         </article>
 
-        {/*-----WEB DEVELOPMENT------*/}
+        {/*-----SAAS PRODUCT DEVELOPMENT------*/}
         <article className="service">
           <div className="service_head">
-            <h3>Web Development</h3>
+            <h3>SaaS Product Development</h3>
           </div>
           <ul className='service_list'>
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Building web apps for efficient management of different business activities.</p>
+              <p>Architecting multi-tenant SaaS platforms with role-based access and organizational hierarchies.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Applying smart automation to streamline workflows and integrate corporate systems together for coherent operation..</p>
+              <p>Building on microservices and monorepo (Nx) foundations for scalable, independently deployable systems.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Focus on the needs of your target audience to perform requirements engineering and outline the scope of the solution.</p>
+              <p>Implementing SSR/SSG for fast first paint, SEO, and improved perceived performance.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Responsive Web Applications is the approach that suggests web Applications design and development should respond to the user’s request irrespective of device they use (mobile/ laptop/ desktop/ ipad).</p>
+              <p>Translating complex business workflows into reliable, end-to-end product experiences.</p>
             </li>
           </ul>
         </article>
 
-        {/*-----CONTENT CREATION------*/}
+        {/*-----AI INTEGRATION & AUTOMATION------*/}
         <article className="service">
           <div className="service_head">
-            <h3>Content Creation</h3>
+            <h3>AI Integration &amp; Automation</h3>
           </div>
           <ul className='service_list'>
             <li>
               <BiCheck className='service_list-icon' />
-              <p> Deeply Understanding your content requirement and visualizing it.</p>
+              <p>Embedding AI-driven features such as resume parsing, document validation, and fraud detection.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Creating desireable content for your websites/web applications.</p>
+              <p>Building no-code, node-based tools and automated conversational bot workflows.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Editing the content as per your reques
-              </p>
+              <p>Automating manual processes to reduce operational overhead and human error.</p>
             </li>
 
             <li>
               <BiCheck className='service_list-icon' />
-              <p>Providing help to your website/web application at any point  of time</p>
+              <p>Connecting AI services and APIs seamlessly into existing product experiences.</p>
             </li>
           </ul>
         </article>

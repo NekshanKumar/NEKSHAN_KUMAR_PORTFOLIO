@@ -5,10 +5,10 @@ import NIKS from '../../assets/niks2.png'
 import HeaderSocials from './Headersocials'
 const Header = () => {
   return (
-   <div className="container header_container">
+   <div id="header" className="container header_container">
       <h5>Hello i'm</h5>
       <h1>Nekshan Kumar</h1>
-      <h5 className="text-light"> Frontend Developer</h5>
+      <h5 className="text-light"> Frontend Engineer &amp; Team Lead</h5>
       <CTA />
       
       <div className="me">
