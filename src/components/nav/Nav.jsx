@@ -1,18 +1,19 @@
 import React, { useState, useEffect } from 'react'
 import './nav.css'
+import { motion } from 'framer-motion'
 import { AiOutlineHome, AiOutlineUser, AiOutlineFundProjectionScreen } from 'react-icons/ai'
 import { BiBook, BiMessageSquareDetail } from 'react-icons/bi'
 import { FaBriefcase } from 'react-icons/fa'
 import { RiServiceLine } from 'react-icons/ri'
 
 const navItems = [
-  { id: '#', icon: <AiOutlineHome /> },
-  { id: '#about', icon: <AiOutlineUser /> },
-  { id: '#experience', icon: <BiBook /> },
-  { id: '#work', icon: <FaBriefcase /> },
-  { id: '#portfolio', icon: <AiOutlineFundProjectionScreen /> },
-  { id: '#services', icon: <RiServiceLine /> },
-  { id: '#contact', icon: <BiMessageSquareDetail /> },
+  { id: '#', label: 'Home', icon: <AiOutlineHome /> },
+  { id: '#about', label: 'About', icon: <AiOutlineUser /> },
+  { id: '#experience', label: 'Skills', icon: <BiBook /> },
+  { id: '#work', label: 'Work', icon: <FaBriefcase /> },
+  { id: '#portfolio', label: 'Projects', icon: <AiOutlineFundProjectionScreen /> },
+  { id: '#services', label: 'Services', icon: <RiServiceLine /> },
+  { id: '#contact', label: 'Contact', icon: <BiMessageSquareDetail /> },
 ]
 
 const Nav = () => {
@@ -46,18 +47,26 @@ const Nav = () => {
   }, [])
 
   return (
-    <div className='nav'>
-      {navItems.map(({ id, icon }) => (
+    <nav className='nav'>
+      {navItems.map(({ id, label, icon }) => (
         <a
           key={id}
           href={id}
-          onClick={() => setActiveNav(id)}
-          className={activeNav === id ? 'active' : ''}
+          className={activeNav === id ? 'nav_item active' : 'nav_item'}
+          aria-label={label}
         >
-          {icon}
+          {activeNav === id && (
+            <motion.span
+              className='nav_indicator'
+              layoutId='nav-indicator'
+              transition={{ type: 'tween', duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            />
+          )}
+          <span className='nav_icon'>{icon}</span>
+          <span className='nav_label'>{label}</span>
         </a>
       ))}
-    </div>
+    </nav>
   )
 }
 

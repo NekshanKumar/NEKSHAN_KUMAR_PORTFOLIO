@@ -1,7 +1,11 @@
 import React from 'react'
 import './Work.css'
-import { FaBriefcase } from 'react-icons/fa'
+import SectionHead from '../common/SectionHead'
+import Reveal from '../common/Reveal'
 
+/*
+ * Content note: mirrored in api/_data/portfolioContext.js for the chatbot.
+ */
 const experiences = [
   {
     company: 'Wealthmax Financial Advisory',
@@ -40,30 +44,30 @@ const experiences = [
 const Work = () => {
   return (
     <section id='work'>
-      <h5>Where I Have Worked</h5>
-      <h2>Work Experience</h2>
+      <SectionHead index='03 / 06' eyebrow='Where I Have Worked' title='Work Experience' />
 
       <div className="container work_container">
         {experiences.map((exp, index) => (
-          <article className='work_item' key={index}>
-            <div className="work_item-icon">
-              <FaBriefcase />
+          <Reveal className='work_item' key={exp.company} delay={index * 0.08}>
+            <div className="work_item-rail">
+              <span className={exp.current ? 'work_node is-current' : 'work_node'} />
             </div>
+
+            <div className="work_item-meta">
+              <span className='mono-label work_period'>{exp.period}</span>
+              {exp.current && <span className='work_badge'>Current</span>}
+            </div>
+
             <div className="work_item-content">
-              <div className="work_item-head">
-                <h3>{exp.company}</h3>
-                <span className={exp.current ? 'work_period work_period-current' : 'work_period'}>
-                  {exp.period}
-                </span>
-              </div>
+              <h3>{exp.company}</h3>
               <h4 className='work_role'>{exp.role}</h4>
               <ul className='work_points'>
-                {exp.points.map((point, i) => (
-                  <li key={i}>{point}</li>
+                {exp.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
             </div>
-          </article>
+          </Reveal>
         ))}
       </div>
     </section>

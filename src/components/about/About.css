@@ -1,106 +1,151 @@
 .about_container {
-    display: grid;
-    grid-template-columns: 35% 50%;
-    gap: 15%;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4.5rem;
+  align-items: start;
 }
 
-.about_me {
-    width: 100%;
-    
-    aspect-ratio: 1/1;
-    border-radius: 2rem;
-    background: linear-gradient(45deg, transparent, var(--color-primary), transparent);
-    display: grid;
-    place-items: center;
+/* ---------- Aside: portrait + stat ticker ---------- */
+
+.about_aside {
+  position: sticky;
+  top: 6rem;
 }
 
-.about_me-image {
-    border-radius: 2rem;
-    overflow: hidden;
-    transform: rotate(10deg);
-    transition: var(--transition);
-    height: 70vh;
+.about_image {
+  border: 1px solid var(--color-border);
+  padding: 0.6rem;
+  background: var(--color-bg-alt);
 }
 
-.about_me-image:hover {
-    transform: rotate(0);
+/* Portrait ratio keeps these full-body shots from losing head and feet */
+.about_image img {
+  aspect-ratio: 4 / 5;
+  object-position: center;
+  filter: grayscale(1) contrast(1.05);
+  transition: var(--transition-slow);
 }
 
-.about_cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+.about_image:hover img {
+  filter: grayscale(0);
 }
 
-.about_card {
-    background: var(--color-bg-varient);
-    border: 1px solid transparent;
-    border-radius: 1rem;
-    padding: 2rem;
-    text-align: center;
-    transition: var(--transition);
+.about_stats {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
 }
 
-.about_card:hover {
-    background: transparent;
-    border-color: var(--color-primary-varient);
-    cursor: default;
+.about_stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition);
 }
 
-.about_icon {
-    color: var(--color-primary);
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
+.about_stat:hover {
+  padding-left: 0.5rem;
+  border-bottom-color: var(--color-accent);
 }
 
-.about_card h5 {
-    font-size: 0.95rem;
+.about_stat strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
-.about_card small {
-    font-size: 0.7rem;
-    color: var(--color-light);
+.about_stat .mono-label {
+  color: var(--color-text-dim);
 }
 
-.about_content p {
-    margin: 2rem 0 2.6rem;
-    color: var(--color-light);
+/* ---------- Content ---------- */
+
+.about_lead {
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
 }
+
+.about_lead b {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.about_list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.about_list li {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-dim);
+  transition: var(--transition);
+}
+
+.about_list li:hover {
+  color: var(--color-text);
+}
+
+.about_list li b {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.about_list-marker {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent);
+  padding-top: 0.3rem;
+}
+
+.about_cta-wrap {
+  margin-top: 1.5rem;
+}
+
+.about_cta {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Responsive ---------- */
 
 @media screen and (max-width: 1024px) {
-    .about_container {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-    .about_me {
-        width: 50%;
-        margin: 2rem 0 1.5rem;
-    }
-    .about_me-image {
-        height: 50vh;
-    }
-    .about_content p {
-        margin: 1rem 0 4rem;
-    }
+  .about_container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about_aside {
+    position: static;
+    display: grid;
+    grid-template-columns: 0.6fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .about_stats {
+    margin-top: 0;
+  }
 }
 
 @media screen and (max-width: 600px) {
-    .about_me {
-        width: 65%;
-        height: 323px;
-        margin: 0 auto 3rem;
-    }
-    .about_me-image {
-        height: 40vh;
-    }
-    .about_cards {
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
-    .about_content {
-        text-align: center;
-    }
-    .about_container p {
-        margin: 1.5rem 0;
-    }
+  .about_aside {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .about_image {
+    max-width: 14rem;
+  }
+
+  .about_lead {
+    font-size: 1rem;
+  }
 }

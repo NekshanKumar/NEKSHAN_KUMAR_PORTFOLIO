@@ -1,107 +1,144 @@
 .experience_container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: start;
 }
 
-.experience_container > div {
-    background: var(--color-bg-varient);
-    padding: 2.4rem 5rem;
-    border-radius: 2rem;
-    border: 1px solid transparent;
-    transition: var(--transition);
+.experience_panel {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
 }
 
-.experience_container > div:hover {
-    background: transparent;
-    border-color: var(--color-primary-varient);
-    cursor: default;
+.experience_panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
 }
 
-.experience_container > div h3 {
-    text-align: center;
-    margin-bottom: 2rem;
-    color: var(--color-primary);
+.experience_count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
 }
 
-.experience_content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 2rem;
+/* ---------- Skills grid ---------- */
+
+.experience_skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.experience_details {
-    display: flex;
-    gap: 2rem;
+.experience_skill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition);
 }
 
-.experience_details-icon {
-    margin-top: 6px;
-    color: var(--color-primary);
+.experience_skill:nth-child(odd) {
+  border-right: 1px solid var(--color-border);
 }
 
-.experience_description {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: var(--color-bg-varient);
-    padding: 2rem 3rem;
-    border-radius: 2rem;
-    border: 1px solid transparent;
-    transition: var(--transition);
+.experience_skill:hover {
+  background: var(--color-bg-raised);
 }
 
-.experience_description h3 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: var(--color-primary);
+.experience_skill h4 {
+  font-size: 1rem;
 }
 
-.experience_content_description {
-    font-size: 1rem;
-   
-    text-align: justify;
+.experience_skill-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-/* Media Queries (Tablets) */
+.experience_level {
+  color: var(--color-text-dim);
+}
+
+.experience_meter {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.experience_segment {
+  width: 14px;
+  height: 4px;
+  background: var(--color-border-strong);
+  transition: var(--transition);
+}
+
+.experience_segment.is-lit {
+  background: var(--color-green);
+}
+
+/* ---------- Console log panel ---------- */
+
+.experience_log {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.experience_log p {
+  color: var(--color-text-dim);
+}
+
+.experience_log-title {
+  display: block;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.experience_log ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.experience_log li {
+  display: flex;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.experience_log-caret {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+/* ---------- Responsive ---------- */
+
 @media screen and (max-width: 1024px) {
-    .experience_container {
-        grid-template-columns: 1fr;
-    }
-    .experience_container > div {
-        width: 80%;
-        padding: 2rem;
-        margin: 0 auto;
-    }
-
-    .experience_content {
-        padding: 1rem;
-    }
-
-    .experience_description {
-        width: 90%;
-        margin: 0 auto;
-        padding: 1.5rem;
-    }
+  .experience_container {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Media Queries (Small Devices) */
 @media screen and (max-width: 600px) {
-    .experience_container {
-        gap: 1rem;
-    }
+  .experience_skills {
+    grid-template-columns: 1fr;
+  }
 
-    .experience_container > div {
-        width: 100%;
-        padding: 2rem 1rem;
-    }
+  .experience_skill:nth-child(odd) {
+    border-right: 0;
+  }
 
-    .experience_description {
-        padding: 1.5rem;
-    }
-
-    .experience_content_description {
-        font-size: 0.9rem;
-        line-height: 1.6;
-    }
+  .experience_panel-head,
+  .experience_skill,
+  .experience_log {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
 }

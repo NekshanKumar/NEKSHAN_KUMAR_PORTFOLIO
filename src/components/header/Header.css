@@ -1,78 +1,277 @@
-header {
-    height: 100vh;
-    padding-top: 7rem;
-    overflow: hidden;
+.header {
+  position: relative;
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0 5.5rem;
+  overflow: hidden;
 }
+
+/* Ambient signal bloom behind the hero only */
+.header::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: 60rem;
+  height: 40rem;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, var(--color-accent-faint) 0%, transparent 60%);
+  pointer-events: none;
+}
+
 .header_container {
-    text-align: center;
-    height: 100%;
-    position: relative;
-}
-/* ------- CTA ---- */
-
-.cta{
-    margin-top: 2.5rem;
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 5rem;
+  align-items: center;
 }
 
-/* ------- HEADER SOCIALS ---- */
+/* ---------- Left column ---------- */
 
-.header_socials{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-    position: absolute;
-    left: 0;
-    bottom: 3rem;
+.header_status {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.75rem;
 }
 
-.header_socials::after{
-    content: "";
-    width: 1px;
-    height: 2rem;
-    background: var(--color-primary);
+.header_status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-accent-alt);
+  border-radius: 50%;
+  animation: header-pulse 2s ease-in-out infinite;
 }
 
-/* ------- IMAGE ---- */
-
-.me {
-    background: linear-gradient(var(--color-primary), transparent);
-    width: 22rem ;
-    height: 25rem;
-    left: calc(50% - 11rem);
-    position: relative;
-    margin-top: 4rem;
-    border-radius: 12rem 12rem 0 0;
-    overflow: hidden;
-    padding: 5rem 1.5rem 1.5rem 1.5rem;    
+@keyframes header-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--color-accent-alt-dim); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 6px transparent; }
 }
 
-/* ------- SCROLL ---- */
+.header h1 {
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+/* Outlined second line — the signature hero detail */
+.header_name-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-text-dim);
+}
+
+.header_role {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.header_role-bracket {
+  color: var(--color-accent);
+  margin: 0 0.4rem;
+}
+
+.header_blurb {
+  max-width: 48ch;
+  color: var(--color-text-dim);
+  margin-bottom: 2.5rem;
+}
+
+.cta {
+  display: flex;
+  /* +1rem: each .magnetic wrapper reclaims 0.5rem a side via negative margin */
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.header_stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.header_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.header_stat strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* ---------- Right column ---------- */
+
+.header_visual {
+  display: flex;
+  justify-content: center;
+}
+
+.header_frame {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+}
+
+/* Crossfade stage: frames stack, so the box never collapses between photos */
+.header_frame-stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.header_frame-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header_frame:hover .header_frame-stage img {
+  filter: grayscale(0) contrast(1);
+}
+
+.header_frame-tag {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 1.4rem;
+  padding: 0.3rem 0.6rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.header_frame-dots {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.4rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.header_frame-dots button {
+  width: 1.25rem;
+  height: 3px;
+  padding: 0;
+  cursor: pointer;
+  background: var(--color-border-strong);
+  transition: var(--transition);
+}
+
+.header_frame-dots button.is-active {
+  background: var(--color-accent);
+}
+
+.header_frame-dots button:hover {
+  background: var(--color-accent);
+}
+
+/* ---------- Fixed chrome ---------- */
+
+.header_socials {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  font-size: 1.1rem;
+  color: var(--color-text-dim);
+}
+
+.header_socials::after {
+  content: '';
+  width: 1px;
+  height: 4rem;
+  background: var(--color-border-strong);
+  margin: 0.5rem auto 0;
+}
+
+.header_socials a:hover {
+  color: var(--color-accent);
+}
 
 .scroll_down {
-    position: absolute;
-    right: -2.3rem;
-    bottom: 5rem;
-    transform: rotate(90deg);
-    font-weight: 300;
-    font-size: 0.9rem;
+  position: absolute;
+  right: 2.5rem;
+  bottom: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  writing-mode: vertical-rl;
 }
 
-/* -----   MEDIA QUERIES (TABLETS) ------*/
+.scroll_down-line {
+  width: 1px;
+  height: 4rem;
+  background: linear-gradient(to bottom, var(--color-accent), transparent);
+}
+
+.scroll_down:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Responsive ---------- */
 
 @media screen and (max-width: 1024px) {
-    .header {
-       height: 68vh; 
-    }
+  .header_container {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .header_visual {
+    justify-content: flex-start;
+    order: -1;
+  }
+
+  .header_frame {
+    max-width: 16rem;
+  }
+
+  .header_socials,
+  .scroll_down {
+    display: none;
+  }
 }
 
-/* -----   MEDIA QUERIES (SMALL DEVICES) ------*/
-
 @media screen and (max-width: 600px) {
-   .header{
-     height: 100vh;
-    }
+  .header {
+    padding: 2.5rem 0 4rem;
+    min-height: auto;
+  }
+
+  .header_stats {
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+  }
+
+  .cta {
+    width: 100%;
+  }
+
+  .cta .btn {
+    flex: 1;
+    justify-content: center;
+  }
 }

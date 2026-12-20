@@ -1,83 +1,177 @@
 .portfolio_container {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
 }
 
-.portfolio_group-title {
-    color: var(--color-primary);
-    margin-bottom: 1.5rem;
-    font-size: 1.3rem;
-    border-left: 3px solid var(--color-primary);
-    padding-left: 0.8rem;
+/* ---------- Group header ---------- */
+
+.portfolio_group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
 }
+
+.portfolio_group-head h3 {
+  font-size: 1.15rem;
+  color: var(--color-text-dim);
+  font-weight: 500;
+}
+
+.portfolio_group-head .mono-label {
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+/* ---------- Bento grid ---------- */
 
 .portfolio_grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  align-items: stretch;
 }
 
 .portfolio_item {
-    background: var(--color-bg-varient);
-    padding: 1.5rem;
-    border-radius: 1.5rem;
-    border: 1px solid transparent;
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  transition: border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .portfolio_item:hover {
-    background: transparent;
-    border-color: var(--color-primary-varient);
-    cursor: default;
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-raised);
 }
 
-.portfolio_item-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
+/* Featured cards get the signal treatment */
+.portfolio_item.is-featured {
+  background: linear-gradient(
+    160deg,
+    var(--color-accent-faint) 0%,
+    var(--color-bg-alt) 55%
+  );
 }
 
-.portfolio_item-head h4 {
-    color: var(--color-white);
+.portfolio_item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.portfolio_index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-dim);
 }
 
 .portfolio_badge {
-    font-size: 0.7rem;
-    color: var(--color-bg);
-    background: var(--color-primary);
-    padding: 0.15rem 0.6rem;
-    border-radius: 1rem;
-    white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  color: var(--color-bg);
+  background: var(--color-accent-alt);
 }
 
+.portfolio_item h4 {
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.portfolio_item.is-featured h4 {
+  font-size: 1.6rem;
+}
+
+.portfolio_desc {
+  font-size: 0.875rem;
+  color: var(--color-text-dim);
+  line-height: 1.65;
+}
+
+.portfolio_desc.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.portfolio_toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  transition: var(--transition);
+}
+
+.portfolio_toggle:hover {
+  opacity: 0.7;
+}
+
+/* Tech tags sit flush to the bottom of every card */
 .portfolio_tech {
-    font-size: 0.8rem;
-    color: var(--color-primary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
-.portfolio_item p {
-    font-size: 0.9rem;
-    color: var(--color-light);
-    text-align: justify;
+.portfolio_tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.55rem;
+  color: var(--color-text-dim);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
 }
 
-/* -----   MEDIA QUERIES (TABLETS) ------*/
+/* ---------- Responsive: collapse the bento to even columns ---------- */
+
 @media screen and (max-width: 1024px) {
-    .portfolio_grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 1.2rem;
-    }
+  .portfolio_grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio_item,
+  .portfolio_item.is-featured {
+    grid-column: span 1 !important;
+  }
+
+  .portfolio_item.is-featured h4 {
+    font-size: 1.25rem;
+  }
 }
 
-/* -----   MEDIA QUERIES (SMALL DEVICES) ------*/
 @media screen and (max-width: 600px) {
-    .portfolio_grid {
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
-    }
+  .portfolio_container {
+    gap: 3rem;
+  }
+
+  .portfolio_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio_item {
+    padding: 1.25rem;
+  }
 }
