@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(78, 158, 104, 0.14), transparent 48%),
+    radial-gradient(ellipse at 50% 42%, rgba(125, 128, 134, 0.14), transparent 48%),
     var(--color-bg);
   overflow: hidden;
   will-change: clip-path;
@@ -54,23 +54,21 @@
 
 .preloader_shade {
   background:
-    linear-gradient(90deg, rgba(7, 24, 16, 0.12) 0%, rgba(7, 24, 16, 0.22) 38%, rgba(7, 24, 16, 0.72) 72%, rgba(7, 24, 16, 0.92) 100%),
-    linear-gradient(0deg, rgba(7, 24, 16, 0.45), transparent 48%);
+    linear-gradient(90deg, rgba(10, 10, 12, 0.12) 0%, rgba(10, 10, 12, 0.22) 38%, rgba(10, 10, 12, 0.72) 72%, rgba(10, 10, 12, 0.92) 100%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.45), transparent 48%);
 }
 
 .preloader_name {
   color: var(--color-accent);
-  font-size: 0.7rem;
-  letter-spacing: 0.24em;
+  font-size: 1rem;
 }
 
 .preloader_title {
   width: 100%;
   color: transparent;
   font-size: clamp(5rem, 15vw, 13.5rem);
-  font-weight: 700;
-  line-height: 0.78;
-  letter-spacing: -0.085em;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   -webkit-text-fill-color: transparent;
 }
@@ -78,14 +76,14 @@
 .preloader_title > span {
   display: block;
   background-image:
-    linear-gradient(rgba(243, 232, 207, 0.3), rgba(243, 232, 207, 0.3)),
+    linear-gradient(rgba(196, 199, 204, 0.3), rgba(196, 199, 204, 0.3)),
     var(--title-image);
   background-position: center;
   background-size: cover;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px rgba(243, 232, 207, 0.45);
+  -webkit-text-stroke: 1px rgba(196, 199, 204, 0.45);
 }
 
 .preloader_period {
@@ -107,9 +105,7 @@
   margin-bottom: 0.75rem;
   color: var(--color-text-dim);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
 }
 
 /* ---------- Progress ---------- */
@@ -124,7 +120,7 @@
 .preloader_meter > span {
   display: block;
   height: 100%;
-  background: var(--color-accent);
+  background: var(--color-accent-alt);
 }
 
 .preloader_pct {
@@ -137,8 +133,8 @@
   .preloader_photo { object-position: 38% center; }
   .preloader_shade {
     background:
-      linear-gradient(90deg, rgba(7, 24, 16, 0.18), rgba(7, 24, 16, 0.62) 58%, rgba(7, 24, 16, 0.9)),
-      linear-gradient(0deg, rgba(7, 24, 16, 0.55), transparent 55%);
+      linear-gradient(90deg, rgba(10, 10, 12, 0.18), rgba(10, 10, 12, 0.62) 58%, rgba(10, 10, 12, 0.9)),
+      linear-gradient(0deg, rgba(10, 10, 12, 0.55), transparent 55%);
   }
   .preloader_title { font-size: clamp(4.2rem, 16vw, 6.5rem); }
   .preloader_footer { width: min(27rem, 88vw); }

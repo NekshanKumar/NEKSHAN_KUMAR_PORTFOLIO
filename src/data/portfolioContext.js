@@ -6,12 +6,17 @@
  * update the matching block here too — otherwise the bot will contradict the page.
  */
 
+import { YEARS, TEAM_SIZE, PROJECT_COUNT, ROLE } from './career'
+
 export const PORTFOLIO_CONTEXT = `
 # PROFILE
 Name: Nekshan Kumar
-Title: Frontend Engineer & Team Lead
+Title: ${ROLE}
 Current employer: Wealthmax Financial Advisory
-Experience: 3+ years (Dec 2022 - present) across 3 companies, 11+ projects
+Experience: ${YEARS} years (Dec 2022 - present) across 3 companies, ${PROJECT_COUNT} projects
+Team: leads a team of ${TEAM_SIZE}
+Location: Jammu & Kashmir, India
+Education: B.Tech in Computer Science, Model Institute of Engineering and Technology, 2017-2021
 Domains: pharmaceutical, HR, fintech
 
 Nekshan architects and delivers scalable, high-performance web applications. As
@@ -23,13 +28,12 @@ real-time capability; and integrates AI features such as resume parsing,
 expense-fraud detection and automated interviews.
 
 # SKILLS
-Experienced: HTML, CSS, Bootstrap, Tailwind, Javascript, React.js, Next.js, Angular
-Intermediate: Semantic UI, jQuery
-Also used: Nx monorepo, SSR/SSG, SignalR, RxJS, microservices, REST APIs,
+Experienced: HTML, CSS, Bootstrap, Tailwind, Javascript, React.js, Next.js, Angular, Semantic UI, jQuery
+Also used: Node.js, Grails, Nx monorepo, SSR/SSG, SignalR, RxJS, microservices, REST APIs,
 CKEditor, PDF.js, Azure DevOps CI, nginx, PM2, Express.
 
 # WORK EXPERIENCE
-1. Wealthmax Financial Advisory - Frontend Engineer / Team Lead (Nov 2025 - Present, current job)
+1. Wealthmax Financial Advisory - ${ROLE} (Nov 2025 - Present, current job)
    Leads the frontend team and architecture decisions. Revamped the Wealthmax
    website in Angular. Built Amply Finance in Next.js. Building a multi-tenant
    Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS.
@@ -40,7 +44,7 @@ CKEditor, PDF.js, Azure DevOps CI, nginx, PM2, Express.
    Built a no-code chatbot builder and an end-to-end AI hiring platform.
    Mainly React.js, with Next.js for the Reme expense platform.
 
-3. PharmIT Services - Frontend Developer (Dec 2022 - Jun 2023)
+3. PharmIT Services - Software Engineer (Dec 2022 - Jun 2023)
    Built a microservices-based SaaS platform for pharmaceutical companies.
    Built a React ERP tracking medical representatives, visits and product demos.
 
@@ -76,6 +80,8 @@ At People Central Pvt Ltd:
   tracking, coordination and status management with data-rich dashboards.
 - HRMS - React.js. HR system covering employee records, attendance, leave
   management and organizational structure.
+- JK CarMart Directory - directory of car service providers with location search
+  and user feedback.
 
 At PharmIT Services:
 - Field Force - React.js, Microservices. SaaS for pharmaceutical field operations:
@@ -83,6 +89,8 @@ At PharmIT Services:
 - MR ERP System - React.js. ERP for medical-representative field tracking:
   scheduling doctor visits, mapping products to visits, capturing demo durations,
   with analytical reports for management.
+- PharmIT EVA - sales tool for client visits: digital presentations, YouTube video,
+  location tracking.
 
 # SERVICES
 - Frontend Engineering: production-grade apps in React.js/Next.js/Angular, modular

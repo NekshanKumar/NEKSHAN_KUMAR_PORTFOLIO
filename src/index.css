@@ -12,42 +12,47 @@
 
 :root {
   /* ---- Three colours, three jobs -------------------------------------
-   * FOREST GREEN is primary: it owns every surface, so it's what the eye
-   *   reads as the site's colour. Four values of the same hue give depth
-   *   without introducing a fifth colour.
-   * CREAM is secondary: all type, rules and interactive fills. On deep
-   *   green it carries far better than a bright accent would.
-   * CORAL is third, and deliberately rare — live status, "current" badges,
-   *   destructive actions. If it stops feeling like an event, it's overused.
+   * JET BLACK is primary: every section, in two close tones that alternate.
+   * SMOKE GREY is secondary: type, photo frames and a few highlight cards.
+   *   Never a full-width background.
+   * CHERRY RED is the action colour: primary buttons, active nav, badges,
+   *   meters, and the footer.
+   * See SURFACES below: a smoke or cherry area just redefines these tokens,
+   * so components inside it recolour themselves.
    * ------------------------------------------------------------------ */
 
-  /* Primary — forest green surfaces.
-   * Deep, but deliberately above the point where green reads as black. The
-   * previous values sat at ~2% luminance and the primary colour disappeared. */
-  --color-bg: #0d2e1f;
-  --color-bg-alt: #113825;
-  --color-bg-raised: #17462d;
-  --color-green: #4e9e68;
-  --color-green-soft: rgba(78, 158, 104, 0.45);
+  /* Primary — jet black surfaces */
+  --color-bg: #0a0a0a;
+  --color-bg-alt: #121214;
+  --color-bg-raised: #1c1c1f;
+  --color-smoke: #7d8086;
+  --color-smoke-soft: rgba(125, 128, 134, 0.45);
 
-  /* Secondary — cream, the interactive colour */
-  --color-accent: #f3e8cf;
-  --color-accent-dim: rgba(243, 232, 207, 0.18);
-  --color-accent-faint: rgba(243, 232, 207, 0.07);
+  /* Secondary — smoke grey, for labels and rules on black */
+  --color-accent: #c4c7cc;
+  --color-accent-dim: rgba(196, 199, 204, 0.18);
+  --color-accent-faint: rgba(196, 199, 204, 0.07);
 
-  /* Third — coral, used sparingly */
-  --color-accent-alt: #ff7a5c;
-  --color-accent-alt-dim: rgba(255, 122, 92, 0.18);
+  /* Third — cherry red, the action colour */
+  --color-accent-alt: #ee2a45;
+  --color-accent-alt-dim: rgba(238, 42, 69, 0.18);
+
+  /* Cherry as a fill. Deeper than the text value so white reads on it. */
+  --color-cherry: #d2042d;
+  --color-on-cherry: #ffffff;
+  --ink-wet: #ee2a45;
 
   /* Type */
-  --color-text: #ece4d2;
-  --color-text-dim: #9cb49e;
-  --color-border: rgba(236, 228, 210, 0.14);
-  --color-border-strong: rgba(236, 228, 210, 0.28);
+  --color-text: #ededee;
+  --color-text-dim: #9a9ca1;
+  --color-border: rgba(196, 199, 204, 0.14);
+  --color-border-strong: rgba(196, 199, 204, 0.28);
 
-  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
-  --font-body: 'Inter', 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  /* One typeface throughout. It has a single weight, so emphasis comes from
+   * size and colour, never bold. */
+  --font-display: 'Special Elite', 'Courier New', monospace;
+  --font-body: var(--font-display);
+  --font-mono: var(--font-display);
 
   --transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: all 500ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -59,6 +64,55 @@
   --nav-height: 4.25rem;
 }
 
+/* ============ SURFACES ============ */
+
+/* Lifted black: separates alternate sections without a hard colour break. */
+#about,
+#work,
+#services {
+  --color-bg: #141416;
+  --color-bg-alt: #1d1d20;
+  --color-bg-raised: #27272b;
+
+  /* Translucent so the page background carries through. */
+  background: rgba(196, 199, 204, 0.045);
+  border-block: 1px solid var(--color-border);
+}
+
+/* Smoke grey, only ever on contained pieces. */
+.about_details,
+.service:nth-child(2),
+.portfolio_item.is-featured {
+  --color-bg: #c4c7cc;
+  --color-bg-alt: #d3d5d9;
+  --color-bg-raised: #e0e2e5;
+  --color-smoke: #5c5f65;
+  --color-smoke-soft: rgba(10, 10, 10, 0.4);
+  --color-accent: #0a0a0a;
+  --color-accent-dim: rgba(10, 10, 10, 0.18);
+  --color-accent-faint: rgba(10, 10, 10, 0.07);
+  --color-accent-alt: #a80222;
+  --color-accent-alt-dim: rgba(168, 2, 34, 0.18);
+  --color-text: #0a0a0a;
+  --color-text-dim: #3a3c41;
+  --color-border: rgba(10, 10, 10, 0.18);
+  --color-border-strong: rgba(10, 10, 10, 0.4);
+
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+footer {
+  --color-bg: #d2042d;
+  --color-bg-alt: #d2042d;
+  --color-accent: #ffffff;
+  --color-text: #ffffff;
+  --color-text-dim: #ffe6ea;
+  --color-border: rgba(255, 255, 255, 0.32);
+
+  color: var(--color-text);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -68,12 +122,14 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.7;
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none; /* never fake a bold Special Elite */
   overflow-x: hidden;
 }
 
-/* Blueprint grid + ambient signal glow, pinned behind content */
+/* Carbon paper: a little fibre grain. */
 body::before {
   content: '';
   position: fixed;
@@ -81,33 +137,14 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(243, 232, 207, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 232, 207, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 20%, transparent 85%);
-  mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 20%, transparent 85%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .77 0 0 0 0 .78 0 0 0 0 .8 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
 }
 
-/* CRT scanlines — deliberately faint, decorative only */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.4;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(4, 14, 9, 0.16) 0 1px,
-    transparent 1px 3px
-  );
-}
-
-/* Ambient warmth under the fold — keeps the green from reading flat */
+/* Desk lamp from above, and a trace of the red ribbon */
 body {
   background-image:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(78, 158, 104, 0.3), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 88% 10%, rgba(255, 122, 92, 0.12), transparent 70%);
+    radial-gradient(ellipse 80% 55% at 45% -10%, rgba(196, 199, 204, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 100% 0%, rgba(210, 4, 45, 0.12), transparent 70%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -141,8 +178,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-cherry);
+  color: var(--color-on-cherry);
 }
 
 .container {
@@ -157,14 +194,12 @@ h3,
 h4,
 h5 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-weight: 400; /* Special Elite has one weight */
+  line-height: 1.15;
 }
 
 h1 {
   font-size: clamp(2.75rem, 8vw, 6.5rem);
-  font-weight: 700;
 }
 
 h2 {
@@ -176,7 +211,7 @@ h3 {
 }
 
 section {
-  padding-top: 6rem;
+  padding: 7.5rem 0;
   position: relative;
 }
 
@@ -188,9 +223,7 @@ a {
 /* Monospace system-label chrome used across every section */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 1rem;
   color: var(--color-accent);
 }
 
@@ -207,33 +240,41 @@ a {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1.0625rem;
+  line-height: 1.2;
   color: var(--color-text);
-  padding: 0.95rem 1.6rem;
+  padding: 1rem 1.5rem 0.8rem; /* the typeface sits high in its box */
   cursor: pointer;
   background: transparent;
   border: 1px solid var(--color-border-strong);
-  transition: var(--transition);
+  border-radius: 4px;
+  /* A key with some travel in it, rather than a glow on hover. */
+  box-shadow: 0 4px 0 var(--color-border-strong);
+  transition: transform 70ms linear, box-shadow 70ms linear;
+}
+
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--color-border-strong);
 }
 
 .btn:hover {
   border-color: var(--color-accent-alt);
   color: var(--color-accent-alt);
-  background: rgba(255, 122, 92, 0.08);
+  background: rgba(238, 42, 69, 0.08);
 }
 
 .btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
-  font-weight: 500;
+  background: var(--color-cherry);
+  border-color: var(--color-cherry);
+  color: var(--color-on-cherry);
+  box-shadow: 0 4px 0 #7d021b;
 }
 
 .btn-primary:hover {
-  background: transparent;
-  color: var(--color-accent);
+  background: #b80327;
+  border-color: #b80327;
+  color: var(--color-on-cherry);
 }
 
 img {
@@ -242,40 +283,18 @@ img {
   object-fit: cover;
 }
 
-/* HUD corner brackets — opt-in decoration for panels */
-.hud-corners {
-  position: relative;
-}
-
-.hud-corners::before,
-.hud-corners::after {
-  content: '';
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: var(--color-accent-alt);
-  opacity: 0;
-  transition: var(--transition);
-  pointer-events: none;
-}
-
-.hud-corners::before {
-  top: -1px;
-  left: -1px;
-  border-top: 1px solid;
-  border-left: 1px solid;
-}
-
-.hud-corners::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 1px solid;
-  border-right: 1px solid;
-}
-
-.hud-corners:hover::before,
-.hud-corners:hover::after {
-  opacity: 1;
+/* Rubber stamp */
+.stamp {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0.3rem 0.55rem 0.1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--color-accent-alt);
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-3deg);
 }
 
 @media screen and (max-width: 1024px) {
@@ -284,7 +303,7 @@ img {
   }
 
   section {
-    padding-top: 4.5rem;
+    padding: 5.5rem 0;
   }
 }
 
@@ -294,11 +313,7 @@ img {
   }
 
   section {
-    padding-top: 3.5rem;
-  }
-
-  body::after {
-    display: none;
+    padding: 4.5rem 0;
   }
 }
 
@@ -316,30 +331,96 @@ img {
   }
 }
 
-/* ============ BUILD-IN REVEAL ============
- * Shared by every <Reveal>. Outline rather than border so nothing shifts, and
- * no pseudo-elements so it can't clash with .hud-corners.
+/* ============ TYPING ============
+ * Whatever <Reveal> has not got to yet. Screen only, so a printed page is complete.
  */
+@media not print {
+  ::highlight(untyped) {
+    color: transparent;
+  }
 
-.reveal {
-  outline: 1px dashed transparent;
-  outline-offset: 8px;
-  transition: outline-color 420ms ease-out;
+  ::highlight(struck) {
+    color: var(--ink-wet);
+  }
+
+  [data-waiting] {
+    opacity: 0;
+  }
+
+  /* The page ends where the typing has got to. `clip`, not `hidden`, so
+   * position: sticky keeps working inside. */
+  html[data-held] #root {
+    max-height: var(--typed-height);
+    overflow-y: clip;
+  }
 }
 
-.reveal.is-wire {
-  outline-color: var(--color-green-soft);
-  animation: build-materialise 520ms steps(7, end) 1;
+.type_caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  background: var(--color-accent-alt);
+  pointer-events: none;
 }
 
-.reveal.is-built {
-  outline-color: transparent;
+/* ============ PRINTING PHOTOS ============
+ * A photo comes out a strip at a time under a red print head, the way a
+ * teletype would do it. The unprinted part is covered with bare paper.
+ */
+.photo_print {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Stepped rather than smooth: the stutter is what reads as "rendering". */
-@keyframes build-materialise {
-  from { opacity: 0.25; }
-  to { opacity: 1; }
+@media not print {
+  .photo_print[data-printing]::before,
+  .photo_print[data-printing]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation-duration: 7s;
+    animation-timing-function: steps(56, end);
+    animation-fill-mode: both;
+    animation-delay: var(--print-delay, 0s);
+  }
+
+  .photo_print[data-printing]::before {
+    top: 0;
+    bottom: 0;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 7px, rgba(10, 10, 10, 0.07) 7px 8px),
+      #d9dbde;
+    animation-name: print-paper;
+  }
+
+  .photo_print[data-printing]::after {
+    top: 0;
+    height: 5px;
+    background: var(--color-cherry);
+    box-shadow: 0 3px 8px rgba(10, 10, 10, 0.45);
+    animation-name: print-head;
+  }
+}
+
+@keyframes print-paper {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(100% 0 0 0); }
+}
+
+@keyframes print-head {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo_print[data-printing]::before,
+  .photo_print[data-printing]::after {
+    display: none;
+  }
 }
 
 /* ============ BOOT CURTAIN ============ */
@@ -350,12 +431,6 @@ body.is-booting {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.is-wire {
-    outline-color: transparent !important;
-    animation: none !important;
-  }
-
   body.is-booting {
     overflow: auto;
   }
@@ -410,4 +485,8 @@ label.contact_field textarea {
   padding: 0;
   margin: 0;
   will-change: auto;
+}
+b,
+strong {
+  font-weight: inherit;
 }

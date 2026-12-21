@@ -1,25 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { HiXMark, HiBars3, HiChatBubbleLeftRight, HiMicrophone } from 'react-icons/hi2'
+import { HiXMark, HiBars3, HiMicrophone } from 'react-icons/hi2'
 import { useChat } from './ChatContext'
 import ConversationSidebar from './ConversationSidebar'
 import MessageList from './MessageList'
 import ChatInput from './ChatInput'
-import VoiceMode from './VoiceMode'
 
-/**
- * Two modes, one panel.
- *
- * Chat mode is text only — reading, not listening. Everything spoken lives in
- * voice mode, reached by the single "Talk to me" button in the header. Keeping
- * playback out of chat mode is deliberate: a speaker toggle sitting next to a
- * voice-mode button made it unclear which one actually started a conversation.
- */
-const ChatPanel = ({ onClose }) => {
-  const { activeConversation, loadBot, setLanguage } = useChat()
+/** Text chat. "Talk to me" brings Nekshan's AI version out to speak instead. */
+const ChatPanel = ({ onClose, lang, onLangChange: setLang }) => {
+  const { activeConversation, loadBot, setLanguage, startTour } = useChat()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [mode, setMode] = useState('chat') // chat | voice
-  const [lang, setLang] = useState('en-US') // 'en-US' | 'hi-IN'
 
   // Load the matcher quietly in the background. Questions are answerable
   // before it arrives, so this only sharpens matching — nobody waits on it.
@@ -30,8 +20,6 @@ const ChatPanel = ({ onClose }) => {
   useEffect(() => {
     setLanguage(lang === 'hi-IN' ? 'hi' : 'en')
   }, [lang, setLanguage])
-
-  const isVoice = mode === 'voice'
 
   return (
     <motion.div
@@ -44,17 +32,15 @@ const ChatPanel = ({ onClose }) => {
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
       <header className='chat_header'>
-        {!isVoice && (
-          <button
-            type='button'
-            className='chat_header-toggle'
-            onClick={() => setSidebarOpen((v) => !v)}
-            aria-label='Toggle conversations'
-            aria-expanded={sidebarOpen}
-          >
-            <HiBars3 />
-          </button>
-        )}
+        <button
+          type='button'
+          className='chat_header-toggle'
+          onClick={() => setSidebarOpen((v) => !v)}
+          aria-label='Toggle conversations'
+          aria-expanded={sidebarOpen}
+        >
+          <HiBars3 />
+        </button>
 
         <div className='chat_header-title'>
           <span className='mono-label chat_header-brand'>
@@ -62,11 +48,7 @@ const ChatPanel = ({ onClose }) => {
             NIKS AI
           </span>
           <span className='chat_header-sub'>
-            {isVoice
-              ? 'Voice conversation'
-              : activeConversation
-                ? activeConversation.title
-                : 'New conversation'}
+            {activeConversation ? activeConversation.title : 'Nekshan’s AI version'}
           </span>
         </div>
 
@@ -91,13 +73,12 @@ const ChatPanel = ({ onClose }) => {
 
         <button
           type='button'
-          className={isVoice ? 'chat_mode is-on' : 'chat_mode'}
-          onClick={() => setMode(isVoice ? 'chat' : 'voice')}
-          aria-pressed={isVoice}
-          title={isVoice ? 'Back to text chat' : 'Start a spoken conversation'}
+          className='chat_mode'
+          onClick={startTour}
+          title='Start a spoken conversation'
         >
-          {isVoice ? <HiChatBubbleLeftRight /> : <HiMicrophone />}
-          <span>{isVoice ? 'Chat' : 'Talk to me'}</span>
+          <HiMicrophone />
+          <span>Talk to me</span>
         </button>
 
         <button type='button' className='chat_header-close' onClick={onClose} aria-label='Close chat'>
@@ -105,18 +86,14 @@ const ChatPanel = ({ onClose }) => {
         </button>
       </header>
 
-      {isVoice ? (
-        <VoiceMode lang={lang} onExit={() => setMode('chat')} />
-      ) : (
-        <div className={sidebarOpen ? 'chat_body is-drawer-open' : 'chat_body'}>
-          <ConversationSidebar onNavigate={() => setSidebarOpen(false)} />
+      <div className={sidebarOpen ? 'chat_body is-drawer-open' : 'chat_body'}>
+        <ConversationSidebar onNavigate={() => setSidebarOpen(false)} />
 
-          <div className='chat_main'>
-            <MessageList />
-            <ChatInput lang={lang} />
-          </div>
+        <div className='chat_main'>
+          <MessageList />
+          <ChatInput lang={lang} />
         </div>
-      )}
+      </div>
     </motion.div>
   )
 }

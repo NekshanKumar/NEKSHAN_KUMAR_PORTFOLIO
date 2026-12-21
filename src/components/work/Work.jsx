@@ -2,6 +2,7 @@ import React from 'react'
 import './Work.css'
 import SectionHead from '../common/SectionHead'
 import Reveal from '../common/Reveal'
+import { TEAM_SIZE_WORD, ROLE } from '../../data/career'
 
 /*
  * Content note: mirrored in api/_data/portfolioContext.js for the chatbot.
@@ -9,14 +10,15 @@ import Reveal from '../common/Reveal'
 const experiences = [
   {
     company: 'Wealthmax Financial Advisory',
-    role: 'Frontend Engineer / Team Lead',
+    role: ROLE,
     period: 'Nov 2025 – Present',
     current: true,
     points: [
-      'Leading the frontend team, driving architecture decisions and code quality across projects.',
-      'Revamped the Wealthmax marketing website in Angular.',
-      'Built the Amply Finance website in Next.js for mutual funds, loans, and insurance.',
-      'Building a multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS.',
+      `Lead and mentor a team of ${TEAM_SIZE_WORD}, and own the frontend architecture.`,
+      'Building the Protection & Mortgage CRM, a multi-tenant platform in Angular 21 and Nx.',
+      'Building an AI-powered HRMS with shifts, break timers, calendars and holiday planning.',
+      'Built employee-to-customer mapping, so sales work goes to the right person.',
+      'Rebuilt the Wealthmax website in Angular, and built Amply Finance in Next.js.',
     ],
   },
   {
@@ -24,19 +26,21 @@ const experiences = [
     role: 'Frontend Developer',
     period: 'Jun 2023 – Nov 2025',
     points: [
-      'Delivered 5 SaaS products spanning HR, hiring, expense, chatbot, and logistics domains.',
-      'Built AI-driven features — resume parsing, JD generation, and automated expense fraud checks.',
-      'Developed a no-code chatbot builder and an end-to-end AI hiring platform.',
-      'Worked primarily in React.js, with Next.js for the Reme expense platform.',
+      'Worked on five SaaS products: hiring, expenses, HR, chatbots and logistics.',
+      'Hire Central: AI job descriptions, resume matching and candidate screening.',
+      'Reme: expense claims sent by photo or WhatsApp, checked for fraud by AI.',
+      'Built a no-code chatbot builder, and JK CarMart, a directory of car service providers.',
     ],
   },
   {
     company: 'PharmIT Services',
-    role: 'Frontend Developer',
+    role: 'Software Engineer',
     period: 'Dec 2022 – Jun 2023',
     points: [
-      'Built a microservices-based SaaS platform to manage internal operations for pharmaceutical companies.',
-      'Developed an ERP system in React to track medical representatives, visits, and product demos with reporting.',
+      'Built React and jQuery screens for pharmaceutical field teams.',
+      'Field Force: live location tracking, route maps and access by seniority.',
+      'PharmIT EVA: a sales tool for presenting to clients on location.',
+      'Built an ERP that tracks medical representatives, their visits and product demos.',
     ],
   },
 ]
@@ -44,18 +48,18 @@ const experiences = [
 const Work = () => {
   return (
     <section id='work'>
-      <SectionHead index='03 / 06' eyebrow='Where I Have Worked' title='Work Experience' />
+      <SectionHead title='Work Experience' />
 
       <div className="container work_container">
-        {experiences.map((exp, index) => (
-          <Reveal className='work_item' key={exp.company} delay={index * 0.08}>
+        {experiences.map((exp) => (
+          <Reveal className='work_item' key={exp.company}>
             <div className="work_item-rail">
               <span className={exp.current ? 'work_node is-current' : 'work_node'} />
             </div>
 
             <div className="work_item-meta">
               <span className='mono-label work_period'>{exp.period}</span>
-              {exp.current && <span className='work_badge'>Current</span>}
+              {exp.current && <span className='stamp'>Current</span>}
             </div>
 
             <div className="work_item-content">

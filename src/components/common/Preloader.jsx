@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import INTRO_IMAGE from '../../assets/niks-gym.jpeg'
+import { ROLE } from '../../data/career'
 import './Preloader.css'
 
 /**
@@ -78,7 +79,7 @@ const Preloader = ({ onDone }) => {
           <div className='preloader_shade' aria-hidden='true' />
 
           <div className='preloader_inner'>
-            <p className='preloader_name mono-label'>Portfolio / 2026</p>
+            <p className='preloader_name mono-label'>Portfolio</p>
             <motion.h1
               className='preloader_title'
               style={{ '--title-image': `url(${INTRO_IMAGE})` }}
@@ -92,7 +93,7 @@ const Preloader = ({ onDone }) => {
 
             <div className='preloader_footer'>
               <div className='preloader_log'>
-                <span>Frontend Engineer &amp; Team Lead</span>
+                <span>{ROLE}</span>
                 <span className='preloader_pct'>{String(progress).padStart(3, '0')}</span>
               </div>
               <div className='preloader_meter'>

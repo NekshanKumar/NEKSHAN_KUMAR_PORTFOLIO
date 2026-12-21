@@ -1,9 +1,10 @@
 .header {
   position: relative;
-  min-height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 3.5rem 0 5.5rem;
+  padding: 4rem 0 8rem;
   overflow: hidden;
 }
 
@@ -34,48 +35,28 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  margin-bottom: 1.75rem;
-}
-
-.header_status-dot {
-  width: 7px;
-  height: 7px;
-  background: var(--color-accent-alt);
-  border-radius: 50%;
-  animation: header-pulse 2s ease-in-out infinite;
-}
-
-@keyframes header-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--color-accent-alt-dim); }
-  50% { opacity: 0.55; box-shadow: 0 0 0 6px transparent; }
+  margin-bottom: 2.25rem;
 }
 
 .header h1 {
-  margin-bottom: 1.5rem;
-  text-transform: uppercase;
+  margin-bottom: 2rem;
 }
 
-/* Outlined second line — the signature hero detail */
-.header_name-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-text-dim);
+/* The red half of the ribbon */
+.header_name-red {
+  color: var(--color-accent-alt);
 }
 
 .header_role {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  font-size: 1.35rem;
+  line-height: 1.4;
   color: var(--color-text);
-  margin-bottom: 1.5rem;
-}
-
-.header_role-bracket {
-  color: var(--color-accent);
-  margin: 0 0.4rem;
+  margin-bottom: 1rem;
 }
 
 .header_blurb {
-  max-width: 48ch;
+  max-width: 34rem;
   color: var(--color-text-dim);
   margin-bottom: 2.5rem;
 }
@@ -98,14 +79,14 @@
 .header_stat {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.6rem;
 }
 
 .header_stat strong {
   font-family: var(--font-display);
   font-size: 1.75rem;
-  font-weight: 600;
   line-height: 1;
+  color: var(--color-accent);
 }
 
 /* ---------- Right column ---------- */
@@ -119,9 +100,11 @@
   position: relative;
   width: 100%;
   max-width: 22rem;
-  padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-bg-alt);
+  /* A print: white border, deeper at the foot for the caption */
+  padding: 0.75rem 0.75rem 3.25rem;
+  background: var(--color-accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: rotate(1.6deg);
 }
 
 /* Crossfade stage: frames stack, so the box never collapses between photos */
@@ -149,17 +132,15 @@
 
 .header_frame-tag {
   position: absolute;
-  bottom: 1.4rem;
-  left: 1.4rem;
-  padding: 0.3rem 0.6rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  bottom: 0.85rem;
+  left: 0.85rem;
+  color: var(--color-bg);
 }
 
 .header_frame-dots {
   position: absolute;
   bottom: 1.5rem;
-  right: 1.4rem;
+  right: 0.85rem;
   display: flex;
   gap: 0.35rem;
 }
@@ -169,16 +150,16 @@
   height: 3px;
   padding: 0;
   cursor: pointer;
-  background: var(--color-border-strong);
+  background: rgba(10, 10, 10, 0.35);
   transition: var(--transition);
 }
 
 .header_frame-dots button.is-active {
-  background: var(--color-accent);
+  background: var(--color-cherry);
 }
 
 .header_frame-dots button:hover {
-  background: var(--color-accent);
+  background: var(--color-bg);
 }
 
 /* ---------- Fixed chrome ---------- */
@@ -215,9 +196,7 @@
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: 0.975rem;
   color: var(--color-text-dim);
   writing-mode: vertical-rl;
 }
@@ -249,6 +228,10 @@
     max-width: 16rem;
   }
 
+  .header_frame-dots button {
+    width: 0.8rem;
+  }
+
   .header_socials,
   .scroll_down {
     display: none;
@@ -257,7 +240,7 @@
 
 @media screen and (max-width: 600px) {
   .header {
-    padding: 2.5rem 0 4rem;
+    padding: 2.5rem 0 7rem;
     min-height: auto;
   }
 

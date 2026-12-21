@@ -1,0 +1,264 @@
+/* ---------- Out on the page ---------- */
+
+/* Covers the window but never takes a click, except on its controls. */
+.companion {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  pointer-events: none;
+}
+
+.companion_stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.companion_foot {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Subtitles: words on the film, not a panel. */
+.companion_words {
+  max-width: 44rem;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.companion_words span {
+  padding: 0.2em 0.5em 0.1em;
+  background: rgba(8, 8, 9, 0.88);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.companion_words.is-you span {
+  background: var(--color-cherry);
+}
+
+.companion_words.is-note {
+  font-size: 0.95rem;
+  color: var(--color-text-dim);
+}
+
+.companion_bar {
+  display: flex;
+  align-items: center;
+  padding: 0.2rem;
+  pointer-events: auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+}
+
+.companion_bar button,
+.companion_type button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.4rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--color-text-dim);
+  background: none;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.companion_bar button:hover:not(:disabled),
+.companion_type button:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.companion_bar button:disabled,
+.companion_type button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.companion_bar button:focus-visible,
+.companion_type button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.companion_count {
+  min-width: 2.9rem;
+  padding-left: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+}
+
+.companion_bar .companion_mic.is-on,
+.companion_bar .companion_mic.is-on:hover:not(:disabled) {
+  color: #fff;
+  background: var(--color-cherry);
+}
+
+.companion_bar .companion_lang {
+  font-size: 0.9rem;
+}
+
+.companion_type {
+  display: flex;
+  width: min(30rem, 100%);
+  pointer-events: auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+}
+
+.companion_type:focus-within {
+  border-color: var(--color-accent);
+}
+
+.companion_type input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: none;
+}
+
+.has-companion .nav {
+  visibility: hidden;
+}
+
+/* ---------- The way in ---------- */
+
+.chat_launchers {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+/* He leans up from the bottom edge, and rises when you reach for him. */
+.meet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 8.6rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  color: var(--color-on-cherry);
+  background: none;
+}
+
+.meet_window {
+  display: block;
+  width: 100%;
+  height: 8.4rem;
+  overflow: hidden;
+}
+
+.meet_face {
+  display: block;
+  width: 100%;
+  transform: translateY(16%);
+  transition: transform 420ms cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.meet:hover .meet_face,
+.meet:focus-visible .meet_face {
+  transform: translateY(2%);
+}
+
+.meet_label {
+  width: 100%;
+  padding: 0.75rem 0.4rem 0.6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--color-cherry);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.meet:focus-visible .meet_label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.chat_launcher.is-quiet {
+  color: var(--color-text);
+  background: var(--color-bg-raised);
+  border-color: var(--color-border-strong);
+  animation: none;
+}
+
+.chat_empty-face {
+  width: 7rem;
+  height: 6.4rem;
+  overflow: hidden;
+}
+
+.chat_empty-face img {
+  display: block;
+  width: 100%;
+}
+
+.chat_empty-tour {
+  margin-top: 0.75rem;
+}
+
+@media screen and (max-width: 1350px) {
+  .chat_launcher.is-quiet .chat_launcher-label {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 860px) {
+  .companion_foot {
+    right: 0.5rem;
+    bottom: 0.6rem;
+    left: 0.5rem;
+    gap: 0.45rem;
+  }
+
+  .companion_words {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .companion_bar button {
+    width: 2.25rem;
+  }
+
+  .companion_count {
+    min-width: 2.4rem;
+    padding-left: 0.4rem;
+  }
+
+  .meet {
+    width: 6rem;
+  }
+
+  .meet_window {
+    height: 5.9rem;
+  }
+
+  .meet_label {
+    padding: 0.55rem 0.2rem 0.4rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meet_face {
+    transition: none;
+  }
+}

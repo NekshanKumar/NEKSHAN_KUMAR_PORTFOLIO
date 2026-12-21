@@ -5,11 +5,16 @@
 
 .work_item {
   display: grid;
-  grid-template-columns: 2.5rem 11rem 1fr;
+  grid-template-columns: 2.5rem 13rem 1fr;
   gap: 1.5rem;
-  padding: 2.25rem 0;
+  padding: 3rem 0;
   border-top: 1px solid var(--color-border);
   transition: var(--transition);
+}
+
+.work_item:first-child {
+  padding-top: 0;
+  border-top: 0; /* the title rule is right above */
 }
 
 .work_item:last-child {
@@ -32,7 +37,7 @@
   content: '';
   position: absolute;
   top: 0;
-  bottom: -2.25rem;
+  bottom: -3rem;
   width: 1px;
   background: var(--color-border);
 }
@@ -62,52 +67,39 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: 1rem;
 }
 
 .work_period {
   color: var(--color-text-dim);
-  letter-spacing: 0.12em;
-}
-
-.work_badge {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.5rem;
-  color: var(--color-bg);
-  background: var(--color-accent);
 }
 
 /* ---------- Content column ---------- */
 
 .work_item-content h3 {
-  font-size: 1.4rem;
-  margin-bottom: 0.4rem;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .work_role {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.06em;
+  font-size: 1.0625rem;
   color: var(--color-accent);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
 .work_points {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  max-width: 70ch;
+  gap: 0.9rem;
+  max-width: 44rem;
 }
 
 .work_points li {
   position: relative;
-  padding-left: 1.4rem;
+  padding-left: 1.6rem;
   color: var(--color-text-dim);
-  font-size: 0.9rem;
+  font-size: 1.0625rem;
 }
 
 .work_points li::before {
@@ -138,7 +130,7 @@
 @media screen and (max-width: 600px) {
   .work_item {
     grid-template-columns: 1fr;
-    padding: 1.75rem 0;
+    padding: 2.5rem 0;
   }
 
   .work_item-rail {

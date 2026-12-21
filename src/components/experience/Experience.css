@@ -15,107 +15,64 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.5rem;
+  padding: 1.25rem 2rem 1rem;
   border-bottom: 1px solid var(--color-border);
   background: var(--color-bg);
 }
 
 .experience_count {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.975rem;
 }
 
-/* ---------- Skills grid ---------- */
+/* ---------- Skills ledger ---------- */
 
 .experience_skills {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  padding: 1rem 2rem 1.5rem;
 }
 
 .experience_skill {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid var(--color-border);
-  transition: var(--transition);
-}
-
-.experience_skill:nth-child(odd) {
-  border-right: 1px solid var(--color-border);
-}
-
-.experience_skill:hover {
-  background: var(--color-bg-raised);
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
 }
 
 .experience_skill h4 {
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
-.experience_skill-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+/* Dot leader, the way a typed index lines up its columns */
+.experience_leader {
+  flex: 1;
+  border-bottom: 2px dotted var(--color-border-strong);
 }
 
 .experience_level {
-  color: var(--color-text-dim);
+  color: var(--color-accent-alt);
 }
 
-.experience_meter {
-  display: flex;
-  gap: 3px;
-  flex-shrink: 0;
-}
-
-.experience_segment {
-  width: 14px;
-  height: 4px;
-  background: var(--color-border-strong);
-  transition: var(--transition);
-}
-
-.experience_segment.is-lit {
-  background: var(--color-green);
-}
-
-/* ---------- Console log panel ---------- */
+/* ---------- Everything around it ---------- */
 
 .experience_log {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+  padding: 0.75rem 2rem 1.5rem;
 }
 
-.experience_log p {
+.experience_log-row {
+  padding: 1rem 0 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.experience_log-row:last-child {
+  border-bottom: 0;
+}
+
+.experience_log-row dt {
+  color: var(--color-accent-alt);
+}
+
+.experience_log-row dd {
   color: var(--color-text-dim);
-}
-
-.experience_log-title {
-  display: block;
-  padding-top: 0.25rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.experience_log ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.experience_log li {
-  display: flex;
-  gap: 0.85rem;
-  font-size: 0.9rem;
-}
-
-.experience_log-caret {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  color: var(--color-accent);
 }
 
 /* ---------- Responsive ---------- */
@@ -127,16 +84,8 @@
 }
 
 @media screen and (max-width: 600px) {
-  .experience_skills {
-    grid-template-columns: 1fr;
-  }
-
-  .experience_skill:nth-child(odd) {
-    border-right: 0;
-  }
-
   .experience_panel-head,
-  .experience_skill,
+  .experience_skills,
   .experience_log {
     padding-left: 1.1rem;
     padding-right: 1.1rem;

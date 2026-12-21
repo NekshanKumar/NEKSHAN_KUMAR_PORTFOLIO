@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import './Header.css'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import CTA from './CTA'
+import Reveal from '../common/Reveal'
+import { YEARS, TEAM_SIZE_WORD, PROJECT_COUNT, COMPANY_COUNT, ROLE } from '../../data/career'
 import HeaderSocials from './Headersocials'
 import GYM from '../../assets/niks-gym.jpeg'
 import SNOW_PEAK from '../../assets/niks-snow-peak.jpeg'
@@ -18,21 +20,12 @@ const portraits = [
 ]
 
 const ROTATE_MS = 4500
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
-}
+const FIRST_PHOTO_MS = 10000 // long enough for the first one to finish printing
 
 const stats = [
-  { value: '3+', label: 'Years' },
-  { value: '11+', label: 'Projects' },
-  { value: '03', label: 'Companies' },
+  { value: YEARS, label: 'Years' },
+  { value: PROJECT_COUNT, label: 'Projects' },
+  { value: COMPANY_COUNT, label: 'Companies' },
 ]
 
 const Header = () => {
@@ -42,69 +35,59 @@ const Header = () => {
   // Auto-advance the portrait, unless the visitor asked for less motion.
   useEffect(() => {
     if (reduceMotion) return undefined
-    const id = setInterval(
-      () => setFrame((i) => (i + 1) % portraits.length),
-      ROTATE_MS
-    )
-    return () => clearInterval(id)
+    const advance = () => setFrame((i) => (i + 1) % portraits.length)
+    let id = setTimeout(() => {
+      advance()
+      id = setInterval(advance, ROTATE_MS)
+    }, FIRST_PHOTO_MS)
+    return () => { clearTimeout(id); clearInterval(id) }
   }, [reduceMotion])
 
   return (
     <header id="header" className="header">
       <div className="container header_container">
-        <motion.div
-          className="header_main"
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
-          <motion.div className="header_status" variants={item}>
-            <span className="header_status-dot" />
-            <span className="mono-label">Available for work</span>
-          </motion.div>
+        {/* The delay lets the intro clear before the first key lands. */}
+        <Reveal className="header_main" delay={1}>
+          <div className="header_status">
+            <span className="stamp">Available for work</span>
+          </div>
 
-          <motion.h1 variants={item}>
+          <h1>
             Nekshan
             <br />
-            <span className="header_name-outline">Kumar</span>
-          </motion.h1>
+            <span className="header_name-red">Kumar</span>
+          </h1>
 
-          <motion.div className="header_role" variants={item}>
-            <span className="header_role-bracket">[</span>
-            Frontend Engineer &amp; Team Lead
-            <span className="header_role-bracket">]</span>
-          </motion.div>
+          <div className="header_role">
+            {ROLE}
+          </div>
 
-          <motion.p className="header_blurb" variants={item}>
-            I architect and ship multi-tenant SaaS platforms, ATS systems and
-            AI-driven products in React, Next.js and Angular — currently leading
-            frontend at Wealthmax Financial Advisory.
-          </motion.p>
+          <p className="header_blurb">
+            I lead a team of {TEAM_SIZE_WORD} at Wealthmax Financial Advisory. We build SaaS,
+            CRM and HR products in React, Next.js and Angular.
+          </p>
 
-          <motion.div variants={item}>
+          <div>
             <CTA />
-          </motion.div>
+          </div>
 
-          <motion.div className="header_stats" variants={item}>
+          <div className="header_stats">
             {stats.map(({ value, label }) => (
               <div className="header_stat" key={label}>
                 <strong>{value}</strong>
                 <span className="mono-label">{label}</span>
               </div>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </Reveal>
 
-        <motion.div
-          className="header_visual"
-          initial={reduceMotion
-            ? { clipPath: 'inset(0 0 0% 0)' }
-            : { clipPath: 'inset(0 0 100% 0)' }}
-          animate={{ clipPath: 'inset(0 0 0% 0)' }}
-          transition={{ duration: 1.05, delay: 0.12, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <div className="header_frame hud-corners">
-            <div className="header_frame-stage">
+        <div className="header_visual">
+          <div className="header_frame">
+            <div
+              className="header_frame-stage photo_print"
+              data-printing=""
+              style={{ '--print-delay': '1s' }}
+            >
               <AnimatePresence initial={false}>
                 <motion.img
                   key={frame}
@@ -119,7 +102,7 @@ const Header = () => {
             </div>
 
             <span className="header_frame-tag mono-label">
-              {String(frame + 1).padStart(2, '0')} / {String(portraits.length).padStart(2, '0')}
+              Photo {frame + 1} of {portraits.length}
             </span>
 
             <div className="header_frame-dots">
@@ -134,7 +117,7 @@ const Header = () => {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <HeaderSocials />

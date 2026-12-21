@@ -8,6 +8,7 @@ import React, {
 } from 'react'
 import { useSemanticBot, matchCommand, isHindi } from './useSemanticBot'
 import { COMMANDS } from '../../data/knowledgeBase'
+import { isTourRequest } from '../../data/tour'
 
 const CLEAR_COMMAND = COMMANDS.find((c) => c.id === 'clear-history')
 
@@ -186,7 +187,7 @@ export const useChat = () => {
   return ctx
 }
 
-export const ChatProvider = ({ children }) => {
+export const ChatProvider = ({ children, onTour }) => {
   const [state, dispatch] = useReducer(reducer, initialState)
   const stateRef = useRef(state)
   stateRef.current = state
@@ -196,6 +197,8 @@ export const ChatProvider = ({ children }) => {
   botRef.current = bot
 
   const langRef = useRef('en')
+  const onTourRef = useRef(onTour)
+  onTourRef.current = onTour
 
   // Restore saved threads once on mount.
   useEffect(() => {
@@ -253,6 +256,11 @@ export const ChatProvider = ({ children }) => {
       const content = text.trim()
       if (!content || stateRef.current.status !== 'idle') return
 
+      if (isTourRequest(content)) {
+        onTourRef.current()
+        return
+      }
+
       const command = matchCommand(content)
       if (command && command.id === 'clear-history') {
         const hi = langRef.current === 'hi' || isHindi(content)
@@ -293,8 +301,9 @@ export const ChatProvider = ({ children }) => {
     error: state.error,
     speakNext: state.speakNext,
     botStatus: bot.status,
-    botProgress: bot.progress,
     loadBot: bot.load,
+    askBot: bot.answer,
+    startTour: onTour,
     setLanguage,
     sendMessage,
     retryLast,

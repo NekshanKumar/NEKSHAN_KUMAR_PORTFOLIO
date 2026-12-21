@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import {
   KNOWLEDGE as PORTFOLIO_ENTRIES,
   SMALLTALK,
@@ -16,20 +16,17 @@ import {
   bigrams,
   rescueProperNoun,
 } from './normalize'
+import { loadModel, predict } from './ownModel'
 
 // Portfolio answers and small talk are matched the same way.
 const KNOWLEDGE = [...PORTFOLIO_ENTRIES, ...SMALLTALK]
 
 /**
- * NIKS AI's matcher: all-MiniLM-L6-v2, an open-source sentence-transformer
- * running fully in the browser through transformers.js (ONNX Runtime Web).
- *
- * ~23MB quantised — it loads like a site asset rather than an install, needs no
- * API key and no server, and works without WebGPU. It only decides WHICH
+ * NIKS AI's matcher: the site's own small model (ownModel.js) and keyword
+ * matching, each covering for the other. Together they only decide WHICH
  * answer a question is asking for; the answers themselves are hand-written in
  * knowledgeBase.js, so the bot can't invent facts about Nekshan.
  */
-const MODEL_ID = 'Xenova/all-MiniLM-L6-v2'
 
 // Below this we admit we don't know rather than guess. Tuned so an off-topic
 // question ("where did he go to college") falls through instead of latching
@@ -61,7 +58,7 @@ const VOCABULARY = buildVocabulary()
 /**
  * Words that pin a question to the portfolio rather than to the bot.
  * Without this, "can you walk me through the experience" reads as a question
- * about NIKS AI (it says "you") and gets answered with the capabilities list.
+ * about NIKS AI, because it says "you".
  */
 const PORTFOLIO_SIGNAL = new Set([
   'experience', 'experienced', 'career', 'background', 'project', 'projects',
@@ -78,7 +75,7 @@ const PORTFOLIO_SIGNAL = new Set([
 
 const SECOND_PERSON = new Set([
   'you', 'your', 'yours', 'yourself', 'tum', 'tumhara', 'aap', 'aapka',
-  'तुम', 'आप', 'आपका', 'तुम्हारा', 'तुम्हें',
+  'तुम', 'आप', 'आपका', 'आपकी', 'आपके', 'आपने', 'तुम्हारा', 'तुम्हें', 'तुमने',
 ])
 
 const THIRD_PERSON = new Set([
@@ -87,9 +84,15 @@ const THIRD_PERSON = new Set([
 ])
 
 /**
- * "Who are you" is about the bot; "who is he" is about Nekshan. Any portfolio
- * signal word settles it in Nekshan's favour, however the question is phrased.
+ * NIKS AI speaks as Nekshan, so "you" usually means him: "where are you based"
+ * wants his city. But "who are you" and "are you real" are about the bot. When
+ * nothing names the portfolio, small talk gets the benefit of a close call.
  */
+const SMALLTALK_EDGE = 0.12
+const SMALLTALK_IDS = new Set(
+  SMALLTALK.map((e) => e.id).filter((id) => id !== 'hire-interest') // that one is about him
+)
+
 const isAboutBot = (tokens) => {
   if (tokens.some((t) => PORTFOLIO_SIGNAL.has(t))) return false
   if (tokens.some((t) => THIRD_PERSON.has(t))) return false
@@ -206,12 +209,6 @@ const keywordScore = (tokens, entry, extras) => {
   return Math.min(coverage * 0.5 + floor * 0.5, 1)
 }
 
-const dot = (a, b) => {
-  let sum = 0
-  for (let i = 0; i < a.length; i += 1) sum += a[i] * b[i]
-  return sum
-}
-
 /** Recognised spoken/typed commands, e.g. "clear chat". */
 const COMMAND_PHRASES = COMMANDS.map((cmd) => ({
   id: cmd.id,
@@ -246,131 +243,93 @@ export const matchCommand = (question) => {
   )
 }
 
-/** status: idle | loading | ready | error */
-export const useSemanticBot = () => {
-  const [status, setStatus] = useState('idle')
-  const [progress, setProgress] = useState({ text: '', ratio: 0 })
-  const embedderRef = useRef(null)
-  const entryVectorsRef = useRef(null)
-  const loadingRef = useRef(false)
+// The model is this sure that a question is off topic before it is believed.
+const OFF_TOPIC = 0.5
 
-  useEffect(
-    () => () => {
-      embedderRef.current = null
-    },
-    []
-  )
+/**
+ * The written answer for a question, in the requested language. Works from
+ * keywords alone until the model has arrived.
+ */
+export const answerTo = (question, lang, model) => {
+  const useHindi = lang === 'hi' || isHindi(question)
+  const pick = (obj) => (useHindi ? obj.hi : obj.en)
 
-  const load = useCallback(async () => {
-    if (loadingRef.current || embedderRef.current) return
-    loadingRef.current = true
-    setStatus('loading')
+  if (GREETING_RE.test(question.trim())) return pick(GREETING)
 
-    try {
-      const { pipeline, env } = await import('@xenova/transformers')
+  const raw = rawTokens(question)
+  const base = raw.filter((t) => !STOP.has(t))
+  const aboutBot = isAboutBot(raw)
+  const odds = model ? predict(model, question) : {}
 
-      // Weights come from the HF CDN; nothing is bundled or self-hosted.
-      env.allowLocalModels = false
+  // No content words at all: "what can you do" wants the capabilities, "tell
+  // me about you" the introduction. The model hears the difference better.
+  if (base.length === 0) {
+    const sure = KNOWLEDGE.find((e) => odds[e.id] > 0.4)
+    const id = aboutBot && /\bcan\b/i.test(question) ? 'capabilities' : 'intro'
+    return pick(sure || KNOWLEDGE.find((e) => e.id === id))
+  }
 
-      const embedder = await pipeline('feature-extraction', MODEL_ID, {
-        quantized: true,
-        progress_callback: (p) => {
-          if (p.status === 'progress' && p.total) {
-            setProgress({ text: p.file || '', ratio: (p.loaded || 0) / p.total })
-          }
-        },
-      })
+  // Give unknown words one chance to be a mangled proper noun, and try
+  // adjacent pairs too — "with max" is Wealthmax split across two words.
+  const tokens = repairTokens(base, VOCABULARY)
+  const extras = bigrams(base)
+    .map((b) => rescueProperNoun(b))
+    .filter((b) => b && !tokens.includes(b))
 
-      // Embed every answer's question phrasings once, up front.
-      const texts = KNOWLEDGE.map((entry) => entry.ask.join('. '))
-      const output = await embedder(texts, { pooling: 'mean', normalize: true })
-      const [rows, dim] = output.dims
-      const flat = output.data
+  // Words the model never met leave it guessing from the rest of the sentence
+  const known = model ? new Set([...model.words, ...VOCABULARY]) : VOCABULARY
+  const strange = tokens.filter((t) => !known.has(t)).length / tokens.length
+  const trust = 1 - 0.65 * strange
 
-      const vectors = []
-      for (let r = 0; r < rows; r += 1) {
-        vectors.push(flat.slice(r * dim, (r + 1) * dim))
-      }
-
-      embedderRef.current = embedder
-      entryVectorsRef.current = vectors
-      setStatus('ready')
-    } catch (err) {
-      console.error('[NIKS AI] matcher failed to load', err)
-      embedderRef.current = null
-      setStatus('error')
-    } finally {
-      loadingRef.current = false
+  let best = null
+  let bestScore = 0
+  let bestLexical = 0
+  KNOWLEDGE.forEach((entry) => {
+    const lexical = keywordScore(tokens, entry, extras)
+    bestLexical = Math.max(bestLexical, lexical)
+    // Once the model is in, keywords support it rather than overrule it
+    const p = (odds[entry.id] || 0) * trust
+    let score = model ? p + lexical * 0.45 : lexical * 1.1
+    if (aboutBot && lexical > 0 && SMALLTALK_IDS.has(entry.id)) score += SMALLTALK_EDGE
+    if (score > bestScore) {
+      bestScore = score
+      best = entry
     }
-  }, [])
+  })
 
-  /** Returns the written answer for a question, in the requested language. */
-  const answer = useCallback(async (question, lang = 'en') => {
-    const useHindi = lang === 'hi' || isHindi(question)
-    const pick = (obj) => (useHindi ? obj.hi : obj.en)
-
-    if (GREETING_RE.test(question.trim())) return pick(GREETING)
-
-    const raw = rawTokens(question)
-    const base = raw.filter((t) => !STOP.has(t))
-
-    // Questions aimed at the bot can only be answered by small talk.
-    const aboutBot = isAboutBot(raw)
-    const candidates = aboutBot ? SMALLTALK : KNOWLEDGE
-
-    // No content words at all ("tell me about him") — that's the intro.
-    if (!aboutBot && base.length === 0) {
-      const intro = PORTFOLIO_ENTRIES.find((e) => e.id === 'intro')
-      if (intro) return pick(intro)
-    }
-
-    // Give unknown words one chance to be a mangled proper noun, and try
-    // adjacent pairs too — "with max" is Wealthmax split across two words.
-    const tokens = repairTokens(base, VOCABULARY)
-    const extras = bigrams(base)
-      .map((b) => rescueProperNoun(b))
-      .filter((b) => b && !tokens.includes(b))
-
-    const lexical = candidates.map((entry) => keywordScore(tokens, entry, extras))
-
-    let semantic = candidates.map(() => 0)
-    if (embedderRef.current && entryVectorsRef.current && !aboutBot) {
-      const out = await embedderRef.current(question, {
-        pooling: 'mean',
-        normalize: true,
-      })
-      // Vectors are normalised, so the dot product is the cosine similarity.
-      semantic = entryVectorsRef.current.map((vec) => dot(vec, out.data))
-    }
-
-    let best = -1
-    let bestScore = 0
-    candidates.forEach((entry, i) => {
-      const score = Math.max(semantic[i], lexical[i] * 0.95) + lexical[i] * 0.15
-      if (score > bestScore) {
-        bestScore = score
-        best = i
-      }
-    })
-
-    if (best >= 0 && bestScore >= MIN_SCORE) return pick(candidates[best])
-
+  const offTopic = odds.unknown > OFF_TOPIC && bestLexical < 0.75
+  if (best && !offTopic) {
+    if (bestScore >= MIN_SCORE) return pick(best)
     // Close, but not close enough to answer — name the topic and ask.
-    if (best >= 0 && bestScore >= NEAR_MISS_SCORE) {
-      const labels = useHindi ? TOPIC_LABELS.hi : TOPIC_LABELS.en
-      const label = labels[candidates[best].id]
+    if (bestScore >= NEAR_MISS_SCORE) {
+      const label = (useHindi ? TOPIC_LABELS.hi : TOPIC_LABELS.en)[best.id]
       if (label) return (useHindi ? NEAR_MISS.hi : NEAR_MISS.en)(label)
     }
+  }
+  return pick(FALLBACK)
+}
 
-    // Bot-directed questions with no match get the capability list, which is
-    // more useful than "I don't know" when someone is asking what this is.
-    if (aboutBot) {
-      const caps = SMALLTALK.find((e) => e.id === 'capabilities')
-      if (caps) return pick(caps)
+export const useSemanticBot = () => {
+  const [status, setStatus] = useState('idle') // idle | loading | ready | error
+  const model = useRef(null)
+  const loading = useRef(false)
+
+  const load = useCallback(async () => {
+    if (loading.current || model.current) return
+    loading.current = true
+    setStatus('loading')
+    try {
+      model.current = await loadModel()
+      setStatus('ready')
+    } catch (err) {
+      console.error('[NIKS AI] model failed to load, using keywords only', err)
+      setStatus('error')
+    } finally {
+      loading.current = false
     }
-
-    return pick(FALLBACK)
   }, [])
 
-  return { status, progress, load, answer }
+  const answer = useCallback(async (question, lang = 'en') => answerTo(question, lang, model.current), [])
+
+  return { status, load, answer }
 }

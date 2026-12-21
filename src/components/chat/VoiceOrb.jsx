@@ -66,11 +66,11 @@ const buildRings = () => {
   return rings
 }
 
-// Cream, matching --color-accent. Kept as an rgb triple because the halo and
+// Smoke grey, matching --color-accent. Kept as an rgb triple because the halo and
 // core are gradients and need per-stop alpha, which a hex can't carry.
-const ACCENT_RGB = '243, 232, 207'
+const ACCENT_RGB = '196, 199, 204'
 
-const VoiceOrb = ({ state = 'idle', accent = '#f3e8cf' }) => {
+const VoiceOrb = ({ state = 'idle', accent = '#c4c7cc' }) => {
   const canvasRef = useRef(null)
   const stateRef = useRef(state)
   stateRef.current = state

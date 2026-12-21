@@ -34,7 +34,9 @@ const Nav = () => {
       })
 
       // Snap to the last item once we hit the bottom of the page.
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
+      // While the page is held at the typing, its end isn't the real one.
+      const held = document.documentElement.hasAttribute('data-held')
+      if (!held && window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
         current = navItems[navItems.length - 1].id
       }
 

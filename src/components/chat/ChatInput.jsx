@@ -5,22 +5,22 @@ import { useSpeechRecognition } from './useSpeech'
 
 const SUGGESTIONS = {
   'en-US': [
-    'What companies has he worked at?',
-    'What’s his tech stack?',
+    'What companies have you worked at?',
+    'What’s your tech stack?',
     'Tell me about the Protection & Mortgage CRM',
-    'How do I contact him?',
+    'How do I contact you?',
   ],
   'hi-IN': [
-    'उन्होंने किन कंपनियों में काम किया है?',
-    'उनका tech stack क्या है?',
+    'आपने किन कंपनियों में काम किया है?',
+    'आपका tech stack क्या है?',
     'Protection & Mortgage CRM के बारे में बताइए',
-    'उनसे संपर्क कैसे करें?',
+    'आपसे संपर्क कैसे करें?',
   ],
 }
 
 const PLACEHOLDER = {
-  'en-US': '> ask about his experience, stack, or projects',
-  'hi-IN': '> उनके अनुभव, stack या projects के बारे में पूछिए',
+  'en-US': '> ask about my experience, stack, or projects',
+  'hi-IN': '> मेरे अनुभव, stack या projects के बारे में पूछिए',
 }
 
 const MAX_CHARS = 2000

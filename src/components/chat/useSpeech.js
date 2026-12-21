@@ -130,62 +130,38 @@ export const useSpeechRecognition = ({
   return { supported, listening, error, start, stop }
 }
 
-/** Text-to-speech wrapper around window.speechSynthesis. */
-export const useSpeechSynthesis = () => {
-  const [speaking, setSpeaking] = useState(false)
+// Male Indian voices, where the system has them; closest to Nekshan's own.
+const PREFERRED = /prabhat|ravi|madhur|hemant|rishi/i
+const MALE = /\b(male|david|mark|guy|george|daniel|alex|fred|ryan|christopher|eric|roger|steffan|andrew|brian|james|william)\b/i
 
-  const supported =
-    typeof window !== 'undefined' && 'speechSynthesis' in window
+/**
+ * How deep to pitch a voice. Chrome's only Hindi voice is a woman's, so
+ * anything not known to be a man's is brought down towards his range.
+ */
+export const pitchFor = (voice, lang) => {
+  const name = voice ? voice.name : ''
+  if (PREFERRED.test(name) || MALE.test(name)) return 1
+  return voice || lang.startsWith('hi') ? 0.55 : 1
+}
 
-  const cancel = useCallback(() => {
-    if (!supported) return
-    window.speechSynthesis.cancel()
-    setSpeaking(false)
-  }, [supported])
-
-  const speak = useCallback(
-    (text, lang = 'en-US') => {
-      if (!supported) return
-      const clean = toSpeakableText(text)
-      if (!clean) return
-
-      window.speechSynthesis.cancel()
-
-      const utterance = new window.SpeechSynthesisUtterance(clean)
-      utterance.lang = lang
-
-      // Hindi needs an explicitly matched voice — browsers default to the
-      // system locale and would otherwise read Devanagari with an English voice.
-      const base = lang.split('-')[0]
-      const voices = window.speechSynthesis.getVoices() || []
-      const match =
-        voices.find((v) => v.lang === lang) ||
-        voices.find((v) => v.lang && v.lang.split('-')[0] === base)
-      if (match) utterance.voice = match
-
-      utterance.rate = 1.02
-      utterance.pitch = 1
-      utterance.onend = () => setSpeaking(false)
-      utterance.onerror = () => setSpeaking(false)
-
-      setSpeaking(true)
-      window.speechSynthesis.speak(utterance)
-    },
-    [supported]
+/**
+ * The best installed voice for a language. `undefined` leaves it to the
+ * browser; `null` means nothing here can speak it, so don't try. Playback
+ * itself lives in useNarrator.
+ */
+export const pickVoice = (lang) => {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null
+  const voices = window.speechSynthesis.getVoices() || []
+  if (!voices.length) return undefined // Chrome fills this in a moment later
+  const base = lang.split('-')[0]
+  const tag = (v) => (v.lang || '').replace('_', '-')
+  const usable = voices.filter((v) => tag(v).split('-')[0] === base)
+  return (
+    usable.find((v) => PREFERRED.test(v.name)) ||
+    usable.find((v) => MALE.test(v.name)) ||
+    usable.find((v) => tag(v) === `${base}-IN`) ||
+    usable.find((v) => tag(v) === lang) ||
+    usable[0] ||
+    null
   )
-
-  // Chrome populates getVoices() asynchronously; touch it early (and on
-  // 'voiceschanged') so a Hindi voice is available by the first utterance.
-  useEffect(() => {
-    if (!supported) return undefined
-    const prime = () => window.speechSynthesis.getVoices()
-    prime()
-    window.speechSynthesis.addEventListener('voiceschanged', prime)
-    return () => window.speechSynthesis.removeEventListener('voiceschanged', prime)
-  }, [supported])
-
-  // Never leave a voice talking after the widget unmounts.
-  useEffect(() => cancel, [cancel])
-
-  return { supported, speaking, speak, cancel }
 }

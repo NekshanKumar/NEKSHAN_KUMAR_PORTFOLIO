@@ -51,12 +51,12 @@ const Contact = () => {
 
   return (
     <section id='contact'>
-      <SectionHead index='06 / 06' eyebrow='Get In Touch' title='Contact' />
+      <SectionHead title='Contact' />
 
       <div className="container contact_container">
         <Reveal className='contact_options'>
           {channels.map(({ icon, label, value, action, href }) => (
-            <article className='contact_option hud-corners' key={label}>
+            <article className='contact_option' key={label}>
               <span className='contact_option-icon'>{icon}</span>
               <div className="contact_option-body">
                 <span className='mono-label'>{label}</span>
@@ -69,7 +69,7 @@ const Contact = () => {
           ))}
         </Reveal>
 
-        <Reveal className='contact_form-wrap' delay={0.12}>
+        <Reveal className='contact_form-wrap'>
           <div className="contact_form-head">
             <span className='mono-label'>Direct Message</span>
             <span className='text-dim contact_form-hint'>Replies within 24h</span>

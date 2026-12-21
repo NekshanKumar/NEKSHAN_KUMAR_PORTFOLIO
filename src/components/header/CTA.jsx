@@ -5,7 +5,7 @@ import CV from '../../assets/Resume-nekshan_resume_.pdf'
 
 const CTA = () => {
   return (
-    <div className='cta'>
+    <div className='cta' data-always>
       <Magnetic>
         <a href={CV} download className='btn btn-primary'>
           Download CV <HiArrowDownTray />

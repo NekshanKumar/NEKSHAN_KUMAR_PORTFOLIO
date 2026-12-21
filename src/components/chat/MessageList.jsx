@@ -3,9 +3,10 @@ import { useChat } from './ChatContext'
 import MessageBubble from './MessageBubble'
 import TypingIndicator from './TypingIndicator'
 import ErrorState from './ErrorState'
+import face from '../../assets/avatar/nekshan-face.webp'
 
 const MessageList = () => {
-  const { activeConversation, status, error } = useChat()
+  const { activeConversation, status, error, startTour } = useChat()
   const listRef = useRef(null)
 
   const messages = activeConversation ? activeConversation.messages : []
@@ -22,13 +23,14 @@ const MessageList = () => {
     <div className='chat_messages' ref={listRef}>
       {messages.length === 0 && !error && (
         <div className='chat_empty'>
-          <span className='mono-label'>NIKS AI</span>
-          <h4>Ask me anything about Nekshan</h4>
-          <p>
-            I answer from his actual experience, skills, and project work — roles,
-            tech stack, what he built where, and how to reach him. Type, or hit the
-            mic and just talk.
-          </p>
+          <div className='chat_empty-face'>
+            <img src={face} alt='' />
+          </div>
+          <h4>Hi, I’m Nekshan’s AI version</h4>
+          <p>Ask about my experience, stack or projects, or let me show you around.</p>
+          <button type='button' className='btn chat_empty-tour' onClick={startTour}>
+            Walk me through it
+          </button>
         </div>
       )}
 

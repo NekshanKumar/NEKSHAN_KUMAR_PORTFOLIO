@@ -6,23 +6,26 @@
  * nothing can be hallucinated. The matcher's only job is to work out WHICH
  * entry a question is asking for.
  *
- * `ask`      — phrasings used to match the question (semantic + keyword).
+ * `ask`      — phrasings used to match the question. The model trains on these too, so
+ *              run `npm run train` after changing any.
  * `keys`     — distinctive tokens for lexical matching. Devanagari spellings of
  *              English words (एक्सपीरियंस, कांटेक्ट, प्रोजेक्ट …) do NOT belong
- *              here: useSemanticBot transliterates them to their Latin form
+ *              here: normalize.js transliterates them to their Latin form
  *              before matching, so one Latin key covers both scripts.
  * `requires` — optional; the entry only fires when one of these is named
  *              outright, for product names that double as ordinary words.
  * `en` / `hi` — the answer in each language.
  *
- * Where the portfolio genuinely doesn't say (education, team headcount,
- * salary), there's an entry that says so plainly and points at his email.
+ * Where the portfolio genuinely doesn't say (salary,
+ * notice period), there's an entry that says so plainly and points at his email.
  * That's deliberate: a named gap beats a generic "I don't know".
  *
  * IMPORTANT: mirrors the copy rendered by the site's sections. If you edit
  * content in src/components/{about,experience,work,portfolio,services,contact},
  * update the matching entry here too.
  */
+
+import { YEARS, TEAM_SIZE, PROJECT_COUNT, ROLE } from './career'
 
 export const KNOWLEDGE = [
   /* ---------------- Background ---------------- */
@@ -34,10 +37,12 @@ export const KNOWLEDGE = [
       'give me a short introduction',
       'what does he do',
       'who am i talking about',
+      'tell me about yourself',
+      'introduce yourself',
     ],
-    keys: ['nekshan', 'kumar', 'who', 'introduction', 'intro', 'about', 'himself', 'bio', 'profile', 'niks'],
-    en: `**Nekshan Kumar** is a Frontend Engineer with **3+ years** of experience architecting and shipping scalable, high-performance web applications across the **pharmaceutical, HR and fintech** domains.\n\nHe's currently **Frontend Engineer / Team Lead at Wealthmax Financial Advisory**, where he drives frontend architecture, mentors developers, and owns delivery of complex multi-tenant SaaS products.\n\n**3+ years · 3 companies · 11+ projects shipped.**`,
-    hi: `**नेक्शन कुमार** एक Frontend Engineer हैं, जिनके पास **3+ साल** का अनुभव है — scalable, high-performance web applications बनाने का, वो भी **pharmaceutical, HR और fintech** domains में।\n\nअभी वे **Wealthmax Financial Advisory** में **Frontend Engineer / Team Lead** हैं, जहाँ वे frontend architecture संभालते हैं, developers को mentor करते हैं, और multi-tenant SaaS products की delivery की ज़िम्मेदारी लेते हैं।\n\n**3+ साल · 3 कंपनियाँ · 11+ projects।**`,
+    keys: ['nekshan', 'kumar', 'who', 'introduction', 'intro', 'about', 'himself', 'yourself', 'bio', 'profile', 'niks'],
+    en: `I'm **Nekshan Kumar**, a ${ROLE} with **${YEARS} years** of experience architecting and shipping scalable, high-performance web applications across the **pharmaceutical, HR and fintech** domains.\n\nI'm currently **${ROLE} at Wealthmax Financial Advisory**, where I drive frontend architecture, mentor developers, and own delivery of complex multi-tenant SaaS products.\n\n**${YEARS} years · 3 companies · ${PROJECT_COUNT} projects shipped.**`,
+    hi: `मैं **नेक्शन कुमार** हूँ, ${ROLE}। मेरे पास **${YEARS} साल** का अनुभव है — scalable, high-performance web applications बनाने का, वो भी **pharmaceutical, HR और fintech** domains में।\n\nअभी मैं **Wealthmax Financial Advisory** में **${ROLE}** हूँ, जहाँ मैं frontend architecture संभालता हूँ, developers को mentor करता हूँ, और multi-tenant SaaS products की delivery की ज़िम्मेदारी लेता हूँ।\n\n**${YEARS} साल · 3 कंपनियाँ · ${PROJECT_COUNT} projects।**`,
   },
   {
     id: 'current-role',
@@ -50,8 +55,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['current', 'currently', 'now', 'present', 'designation', 'position', 'title', 'abhi'],
     requires: ['current', 'currently', 'now', 'present', 'designation', 'position', 'title', 'role', 'abhi'],
-    en: `He's **Frontend Engineer / Team Lead at Wealthmax Financial Advisory** (Nov 2025 – Present).\n\nThere he:\n- Leads the frontend team, driving architecture decisions and code quality across projects\n- Revamped the Wealthmax marketing website in Angular\n- Built the Amply Finance site in Next.js for mutual funds, loans and insurance\n- Is building a multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS`,
-    hi: `वे अभी **Wealthmax Financial Advisory** में **Frontend Engineer / Team Lead** हैं (Nov 2025 – Present)।\n\nवहाँ वे:\n- Frontend team lead करते हैं, architecture और code quality के फ़ैसले लेते हैं\n- Wealthmax की marketing website Angular में revamp की\n- Amply Finance site Next.js में बनाई (mutual funds, loans, insurance)\n- Multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) और AI-powered HRMS बना रहे हैं`,
+    en: `I'm **${ROLE} at Wealthmax Financial Advisory** (Nov 2025 – Present).\n\nHere I:\n- Lead the frontend team, driving architecture decisions and code quality across projects\n- Revamped the Wealthmax marketing website in Angular\n- Built the Amply Finance site in Next.js for mutual funds, loans and insurance\n- Am building a multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS`,
+    hi: `मैं अभी **Wealthmax Financial Advisory** में **${ROLE}** हूँ (Nov 2025 – Present)।\n\nयहाँ मैं:\n- Frontend team lead करता हूँ, architecture और code quality के फ़ैसले लेता हूँ\n- Wealthmax की marketing website Angular में revamp की\n- Amply Finance site Next.js में बनाई (mutual funds, loans, insurance)\n- Multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) और AI-powered HRMS बना रहा हूँ`,
   },
   {
     id: 'companies',
@@ -63,8 +68,8 @@ export const KNOWLEDGE = [
       'how many companies',
     ],
     keys: ['companies', 'company', 'employer', 'employers', 'worked', 'workplace', 'organisation', 'organization', 'firm', 'history', 'kaam', 'naukri'],
-    en: `Three companies over 3+ years:\n\n**Wealthmax Financial Advisory** — Frontend Engineer / Team Lead · Nov 2025 – Present\n**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\n**PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023`,
-    hi: `3+ साल में तीन कंपनियाँ:\n\n**Wealthmax Financial Advisory** — Frontend Engineer / Team Lead · Nov 2025 – Present\n**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\n**PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023`,
+    en: `Three companies over ${YEARS} years:\n\n**Wealthmax Financial Advisory** — ${ROLE} · Nov 2025 – Present\n**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\n**PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023`,
+    hi: `${YEARS} साल में तीन कंपनियाँ:\n\n**Wealthmax Financial Advisory** — ${ROLE} · Nov 2025 – Present\n**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\n**PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023`,
   },
   {
     id: 'experience-years',
@@ -76,8 +81,8 @@ export const KNOWLEDGE = [
       'total years in the industry',
     ],
     keys: ['years', 'year', 'experience', 'experienced', 'long', 'senior', 'seniority', 'total', 'saal', 'anubhav', 'अनुभव', 'साल', 'वर्ष', 'तजुर्बा'],
-    en: `**3+ years** of professional frontend experience, from December 2022 to now.\n\nIt breaks down as:\n- **Wealthmax Financial Advisory** — Nov 2025 → present (Team Lead)\n- **People Central Pvt Ltd** — Jun 2023 → Nov 2025\n- **PharmIT Services** — Dec 2022 → Jun 2023\n\nIn that time: **3 companies, 11+ projects shipped**, and a step up into a lead role.`,
-    hi: `**3+ साल** का professional frontend अनुभव — दिसंबर 2022 से अब तक।\n\nविस्तार से:\n- **Wealthmax Financial Advisory** — Nov 2025 → अब तक (Team Lead)\n- **People Central Pvt Ltd** — Jun 2023 → Nov 2025\n- **PharmIT Services** — Dec 2022 → Jun 2023\n\nइस दौरान: **3 कंपनियाँ, 11+ projects**, और Team Lead तक की तरक़्क़ी।`,
+    en: `**${YEARS} years** of professional frontend experience, from December 2022 to now.\n\nIt breaks down as:\n- **Wealthmax Financial Advisory** — Nov 2025 → present (Team Lead)\n- **People Central Pvt Ltd** — Jun 2023 → Nov 2025\n- **PharmIT Services** — Dec 2022 → Jun 2023\n\nIn that time: **3 companies, ${PROJECT_COUNT} projects shipped**, and a step up into a lead role.`,
+    hi: `**${YEARS} साल** का professional frontend अनुभव — दिसंबर 2022 से अब तक।\n\nविस्तार से:\n- **Wealthmax Financial Advisory** — Nov 2025 → अब तक (Team Lead)\n- **People Central Pvt Ltd** — Jun 2023 → Nov 2025\n- **PharmIT Services** — Dec 2022 → Jun 2023\n\nइस दौरान: **3 कंपनियाँ, ${PROJECT_COUNT} projects**, और Team Lead तक की तरक़्क़ी।`,
   },
   {
     id: 'walkthrough',
@@ -90,8 +95,8 @@ export const KNOWLEDGE = [
       'tell me his whole story',
     ],
     keys: ['walkthrough', 'career', 'journey', 'story', 'overview', 'summary', 'summarise', 'summarize', 'full', 'picture', 'path', 'background', 'safar'],
-    en: `Here's the arc, oldest first:\n\n**1 · PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023\nStarted in pharma. Built a microservices-based SaaS platform for pharmaceutical field operations, plus an ERP in React tracking medical reps, visits and product demos with reporting.\n\n**2 · People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\nThe big build-out: **5 SaaS products** across HR, hiring, expense, chatbot and logistics. This is where the AI work started — resume parsing, JD generation, expense-fraud checks — along with a no-code chatbot builder and an end-to-end AI hiring platform.\n\n**3 · Wealthmax Financial Advisory** — Frontend Engineer / **Team Lead** · Nov 2025 – Present\nMoved into fintech and into leading. Owns frontend architecture and code quality, revamped the corporate site in Angular, built Amply Finance in Next.js, and is building a multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS.\n\nAsk me about any one of those and I'll go deeper.`,
-    hi: `पूरा सफ़र, शुरुआत से:\n\n**1 · PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023\nशुरुआत pharma से। Pharmaceutical field operations के लिए microservices-based SaaS platform बनाया, और React में एक ERP — medical reps, visits और product demos की tracking व reporting के साथ।\n\n**2 · People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\nसबसे ज़्यादा काम यहीं: **5 SaaS products** — HR, hiring, expense, chatbot और logistics में। AI का काम यहीं से शुरू हुआ — resume parsing, JD generation, expense-fraud checks — साथ में no-code chatbot builder और पूरा AI hiring platform।\n\n**3 · Wealthmax Financial Advisory** — Frontend Engineer / **Team Lead** · Nov 2025 – Present\nFintech में, और leadership में। Frontend architecture और code quality की ज़िम्मेदारी, corporate site Angular में revamp, Amply Finance Next.js में, और अभी multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) व AI-powered HRMS।\n\nइनमें से किसी के बारे में भी पूछिए, मैं और विस्तार से बताऊँगा।`,
+    en: `Here's my journey, oldest first:\n\n**1 · PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023\nI started in pharma. I built a microservices-based SaaS platform for pharmaceutical field operations, plus an ERP in React tracking medical reps, visits and product demos with reporting.\n\n**2 · People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\nMy biggest stretch: **5 SaaS products** across HR, hiring, expense, chatbot and logistics. This is where the AI work started — resume parsing, JD generation, expense-fraud checks — along with a no-code chatbot builder and an end-to-end AI hiring platform.\n\n**3 · Wealthmax Financial Advisory** — **${ROLE}** · Nov 2025 – Present\nI moved into fintech and into leading. I own frontend architecture and code quality, I revamped the corporate site in Angular, built Amply Finance in Next.js, and am building a multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) and an AI-powered HRMS.\n\nAsk me about any one of those and I'll go deeper.`,
+    hi: `पूरा सफ़र, शुरुआत से:\n\n**1 · PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023\nशुरुआत pharma से। Pharmaceutical field operations के लिए microservices-based SaaS platform बनाया, और React में एक ERP — medical reps, visits और product demos की tracking व reporting के साथ।\n\n**2 · People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025\nसबसे ज़्यादा काम यहीं: **5 SaaS products** — HR, hiring, expense, chatbot और logistics में। AI का काम यहीं से शुरू हुआ — resume parsing, JD generation, expense-fraud checks — साथ में no-code chatbot builder और पूरा AI hiring platform।\n\n**3 · Wealthmax Financial Advisory** — **${ROLE}** · Nov 2025 – Present\nFintech में, और leadership में। Frontend architecture और code quality की ज़िम्मेदारी, corporate site Angular में revamp, Amply Finance Next.js में, और अभी multi-tenant Protection & Mortgage CRM (Angular 21 + Nx) व AI-powered HRMS।\n\nइनमें से किसी के बारे में भी पूछिए, मैं और विस्तार से बताऊँगा।`,
   },
   {
     id: 'domains',
@@ -102,7 +107,7 @@ export const KNOWLEDGE = [
       'has he worked in fintech',
     ],
     keys: ['industry', 'industries', 'domain', 'domains', 'sector', 'fintech', 'pharmaceutical', 'pharma', 'finance', 'healthcare', 'logistics', 'kshetra'],
-    en: `Three domains, one per employer:\n\n- **Pharmaceutical** — field operations and medical-rep ERP at PharmIT Services\n- **HR & hiring** — ATS, HRMS, expense and chatbot products at People Central\n- **Fintech** — mortgage & protection advisory, mutual funds, loans and insurance at Wealthmax\n\nAlongside those he's touched **logistics** (NG Terminal, shipment and cargo management).`,
+    en: `Three domains, one per employer:\n\n- **Pharmaceutical** — field operations and medical-rep ERP at PharmIT Services\n- **HR & hiring** — ATS, HRMS, expense and chatbot products at People Central\n- **Fintech** — mortgage & protection advisory, mutual funds, loans and insurance at Wealthmax\n\nAlongside those I've touched **logistics** (NG Terminal, shipment and cargo management).`,
     hi: `तीन domains, हर कंपनी का एक:\n\n- **Pharmaceutical** — PharmIT Services में field operations और medical-rep ERP\n- **HR और hiring** — People Central में ATS, HRMS, expense और chatbot products\n- **Fintech** — Wealthmax में mortgage व protection advisory, mutual funds, loans, insurance\n\nइनके अलावा **logistics** भी — NG Terminal, shipment और cargo management।`,
   },
   {
@@ -115,8 +120,8 @@ export const KNOWLEDGE = [
       'can he manage developers',
     ],
     keys: ['lead', 'leader', 'leadership', 'led', 'leading', 'mentor', 'mentoring', 'manage', 'manager', 'management', 'juniors', 'netritva'],
-    en: `Yes. He's **Team Lead** at Wealthmax Financial Advisory, where he:\n\n- Leads the frontend team\n- Drives architecture decisions and code quality across projects\n- Mentors developers\n\nAcross earlier roles he also led **cross-functional teams**, translating business requirements into reliable, maintainable products.\n\nThe portfolio doesn't state a headcount — ask him directly if the exact team size matters.`,
-    hi: `हाँ। वे Wealthmax Financial Advisory में **Team Lead** हैं, जहाँ वे:\n\n- Frontend team lead करते हैं\n- Architecture और code quality के फ़ैसले लेते हैं\n- Developers को mentor करते हैं\n\nपिछली roles में भी उन्होंने **cross-functional teams** lead की हैं — business requirements को भरोसेमंद, maintainable products में बदला है।\n\nTeam का exact size portfolio पर नहीं लिखा — वो जानना हो तो सीधे उनसे पूछिए।`,
+    en: `Yes. I'm **Team Lead** at Wealthmax Financial Advisory, where I:\n\n- Lead a team of ${TEAM_SIZE}\n- Drive architecture decisions and code quality across projects\n- Mentor developers\n\nAcross earlier roles I also led **cross-functional teams**, translating business requirements into reliable, maintainable products.`,
+    hi: `हाँ। मैं Wealthmax Financial Advisory में **Team Lead** हूँ, जहाँ मैं:\n\n- ${TEAM_SIZE} लोगों की team lead करता हूँ\n- Architecture और code quality के फ़ैसले लेता हूँ\n- Developers को mentor करता हूँ\n\nपिछली roles में भी मैंने **cross-functional teams** lead की हैं — business requirements को भरोसेमंद, maintainable products में बदला है।`,
   },
   {
     id: 'team-size',
@@ -129,22 +134,23 @@ export const KNOWLEDGE = [
     ],
     keys: ['teamsize', 'headcount', 'size', 'many', 'people', 'members', 'reportees', 'reports', 'strength', 'log'],
     requires: ['team', 'people', 'headcount', 'members', 'developers', 'engineers', 'reportees', 'reports', 'teamsize'],
-    en: `Straight answer: **the portfolio doesn't give a headcount**, and I won't invent one.\n\nWhat it does state is the scope of the role — at **Wealthmax Financial Advisory** he leads the frontend team, owns architecture decisions and code quality across projects, and mentors developers. Earlier he led **cross-functional teams** turning business requirements into shipped products.\n\nFor the actual number, he'll tell you himself: **nekshan.kumar7@gmail.com**`,
-    hi: `सीधी बात: **porthfolio पर team का size नहीं लिखा**, और मैं अंदाज़ा नहीं लगाऊँगा।\n\nजो लिखा है वो role का दायरा है — **Wealthmax Financial Advisory** में वे frontend team lead करते हैं, architecture और code quality की ज़िम्मेदारी लेते हैं, और developers को mentor करते हैं। उससे पहले **cross-functional teams** lead की हैं।\n\nसही संख्या के लिए वे ख़ुद बताएँगे: **nekshan.kumar7@gmail.com**`,
+    en: `I lead a team of **${TEAM_SIZE}** at **Wealthmax Financial Advisory**, where I own the frontend architecture and code quality, and mentor developers.`,
+    hi: `मैं **Wealthmax Financial Advisory** में **${TEAM_SIZE}** लोगों की team lead करता हूँ — frontend architecture, code quality और developers की mentoring मेरी ज़िम्मेदारी है।`,
   },
   {
     id: 'strengths',
     ask: [
       'why should we pick him',
+      'why should we hire him',
       'what are his strengths',
       'what makes him a good engineer',
       'what is he best at',
       'what is special about him',
     ],
-    keys: ['strength', 'strengths', 'best', 'special', 'standout', 'strong', 'khoobi'],
-    requires: ['strength', 'strengths', 'best', 'special', 'standout', 'strong', 'khoobi', 'why'],
-    en: `Five things the record actually shows:\n\n1. **Range across frameworks** — production work in React.js, Next.js *and* Angular, not just one\n2. **Architecture, not just screens** — multi-tenant SaaS, Nx monorepos, microservices, SSR/SSG\n3. **AI shipped in production** — resume parsing, fraud detection, automated interviews, no-code bot flows\n4. **Leads as well as builds** — Team Lead owning code quality and mentoring, while still shipping\n5. **Breadth of domain** — pharma, HR, fintech and logistics in three years\n\n**11+ projects across 3 companies** in 3+ years is a fast cadence for a frontend engineer.`,
-    hi: `पाँच बातें जो record से साफ़ दिखती हैं:\n\n1. **कई frameworks पर पकड़** — React.js, Next.js *और* Angular, तीनों में production काम\n2. **सिर्फ़ screens नहीं, architecture** — multi-tenant SaaS, Nx monorepos, microservices, SSR/SSG\n3. **AI production में** — resume parsing, fraud detection, automated interviews, no-code bot flows\n4. **बनाते भी हैं, lead भी करते हैं** — Team Lead के तौर पर code quality और mentoring, साथ में shipping\n5. **Domains की चौड़ाई** — तीन साल में pharma, HR, fintech और logistics\n\n3+ साल में **3 कंपनियाँ और 11+ projects** — एक frontend engineer के लिए तेज़ रफ़्तार है।`,
+    keys: ['strength', 'strengths', 'best', 'special', 'standout', 'strong', 'khoobi', 'why', 'hire', 'different', 'unique'],
+    requires: ['strength', 'strengths', 'best', 'special', 'standout', 'strong', 'khoobi', 'why', 'different', 'unique'],
+    en: `Five things my work actually shows:\n\n1. **Range across frameworks** — production work in React.js, Next.js *and* Angular, not just one\n2. **Architecture, not just screens** — multi-tenant SaaS, Nx monorepos, microservices, SSR/SSG\n3. **AI shipped in production** — resume parsing, fraud detection, automated interviews, no-code bot flows\n4. **I lead as well as build** — a Team Lead owning code quality and mentoring, while still shipping\n5. **Breadth of domain** — pharma, HR, fintech and logistics\n\n**${PROJECT_COUNT} projects across 3 companies** in ${YEARS} years is a fast cadence for a frontend engineer.`,
+    hi: `पाँच बातें जो मेरे काम से साफ़ दिखती हैं:\n\n1. **कई frameworks पर पकड़** — React.js, Next.js *और* Angular, तीनों में production काम\n2. **सिर्फ़ screens नहीं, architecture** — multi-tenant SaaS, Nx monorepos, microservices, SSR/SSG\n3. **AI production में** — resume parsing, fraud detection, automated interviews, no-code bot flows\n4. **बनाता भी हूँ, lead भी करता हूँ** — Team Lead के तौर पर code quality और mentoring, साथ में shipping\n5. **Domains की चौड़ाई** — pharma, HR, fintech और logistics\n\n${YEARS} साल में **3 कंपनियाँ और ${PROJECT_COUNT} projects** — एक frontend engineer के लिए तेज़ रफ़्तार है।`,
   },
 
   /* ---------------- Per-company detail ---------------- */
@@ -157,8 +163,8 @@ export const KNOWLEDGE = [
       'what is he building at wealthmax',
     ],
     keys: ['wealthmax', 'wealth', 'advisory', 'financial'],
-    en: `**Wealthmax Financial Advisory** — Frontend Engineer / **Team Lead** · Nov 2025 – Present. Fintech.\n\nFour projects there:\n\n- **Protection & Mortgage CRM** *(current)* — multi-tenant SaaS, Angular 21 + Nx monorepo, three role-based apps behind one Express SSR process\n- **AI-Powered HRMS** *(current)* — React, AI-driven attendance engine, shift scheduling, leave workflows\n- **Amply Finance** — Next.js SSR/SSG site for mutual funds, loans and insurance\n- **Wealthmax Website Revamp** — corporate site rebuilt ground-up in Angular\n\nAlongside the builds he leads the frontend team and owns architecture and code quality.`,
-    hi: `**Wealthmax Financial Advisory** — Frontend Engineer / **Team Lead** · Nov 2025 – Present। Fintech।\n\nवहाँ चार projects:\n\n- **Protection & Mortgage CRM** *(चालू)* — multi-tenant SaaS, Angular 21 + Nx monorepo, एक Express SSR process के पीछे तीन role-based apps\n- **AI-Powered HRMS** *(चालू)* — React, AI-driven attendance engine, shift scheduling, leave workflows\n- **Amply Finance** — mutual funds, loans और insurance के लिए Next.js SSR/SSG site\n- **Wealthmax Website Revamp** — corporate site पूरी तरह नए सिरे से Angular में\n\nसाथ ही वे frontend team lead करते हैं और architecture व code quality देखते हैं।`,
+    en: `**Wealthmax Financial Advisory** — **${ROLE}** · Nov 2025 – Present. Fintech.\n\nMy four projects here:\n\n- **Protection & Mortgage CRM** *(current)* — multi-tenant SaaS, Angular 21 + Nx monorepo, three role-based apps behind one Express SSR process\n- **AI-Powered HRMS** *(current)* — React, AI-driven attendance engine, shift scheduling, leave workflows\n- **Amply Finance** — Next.js SSR/SSG site for mutual funds, loans and insurance\n- **Wealthmax Website Revamp** — corporate site rebuilt ground-up in Angular\n\nAlongside the builds I lead the frontend team and own architecture and code quality.`,
+    hi: `**Wealthmax Financial Advisory** — **${ROLE}** · Nov 2025 – Present। Fintech।\n\nयहाँ मेरे चार projects:\n\n- **Protection & Mortgage CRM** *(चालू)* — multi-tenant SaaS, Angular 21 + Nx monorepo, एक Express SSR process के पीछे तीन role-based apps\n- **AI-Powered HRMS** *(चालू)* — React, AI-driven attendance engine, shift scheduling, leave workflows\n- **Amply Finance** — mutual funds, loans और insurance के लिए Next.js SSR/SSG site\n- **Wealthmax Website Revamp** — corporate site पूरी तरह नए सिरे से Angular में\n\nसाथ ही मैं frontend team lead करता हूँ और architecture व code quality देखता हूँ।`,
   },
   {
     id: 'co-people-central',
@@ -168,8 +174,8 @@ export const KNOWLEDGE = [
       'what did he build at people central pvt ltd',
     ],
     keys: ['people', 'central', 'peoplecentral', 'pvt'],
-    en: `**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025. His longest stint, and the broadest.\n\nHe delivered **5 SaaS products** across HR, hiring, expense, chatbot and logistics:\n\n- **Hire Central** — AI-powered applicant tracking system\n- **Reme** — AI expense & reimbursement platform (Next.js)\n- **Abby Bot** — no-code conversational-AI builder\n- **NG Terminal** — shipment & cargo management\n- **HRMS** — core people operations\n\nThis is where the AI work began: resume parsing, JD generation and automated expense-fraud checks. Mostly React.js, with Next.js for Reme.`,
-    hi: `**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025। सबसे लंबा और सबसे विविध दौर।\n\nउन्होंने **5 SaaS products** दिए — HR, hiring, expense, chatbot और logistics में:\n\n- **Hire Central** — AI-powered applicant tracking system\n- **Reme** — AI expense व reimbursement platform (Next.js)\n- **Abby Bot** — no-code conversational-AI builder\n- **NG Terminal** — shipment व cargo management\n- **HRMS** — core people operations\n\nAI का काम यहीं से शुरू हुआ: resume parsing, JD generation और automated expense-fraud checks। ज़्यादातर React.js, Reme के लिए Next.js।`,
+    en: `**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025. My longest stint, and the broadest.\n\nI delivered **5 SaaS products** across HR, hiring, expense, chatbot and logistics:\n\n- **Hire Central** — AI-powered applicant tracking system\n- **Reme** — AI expense & reimbursement platform (Next.js)\n- **Abby Bot** — no-code conversational-AI builder\n- **NG Terminal** — shipment & cargo management\n- **HRMS** — core people operations\n\nI also built **JK CarMart** — a directory of car service providers with location search and feedback.\n\nThis is where my AI work began: resume parsing, JD generation and automated expense-fraud checks. Mostly React.js, with Next.js for Reme.`,
+    hi: `**People Central Pvt Ltd** — Frontend Developer · Jun 2023 – Nov 2025। मेरा सबसे लंबा और सबसे विविध दौर।\n\nमैंने **5 SaaS products** दिए — HR, hiring, expense, chatbot और logistics में:\n\n- **Hire Central** — AI-powered applicant tracking system\n- **Reme** — AI expense व reimbursement platform (Next.js)\n- **Abby Bot** — no-code conversational-AI builder\n- **NG Terminal** — shipment व cargo management\n- **HRMS** — core people operations\n\nसाथ में **JK CarMart** — car service providers की directory, location search और feedback के साथ।\n\nमेरा AI का काम यहीं से शुरू हुआ: resume parsing, JD generation और automated expense-fraud checks। ज़्यादातर React.js, Reme के लिए Next.js।`,
   },
   {
     id: 'co-pharmit',
@@ -179,8 +185,8 @@ export const KNOWLEDGE = [
       'what was his first job',
     ],
     keys: ['pharmit', 'pharma', 'pharmaceutical', 'first'],
-    en: `**PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023. His first role.\n\nTwo projects:\n\n- **Field Force** — a microservices-based SaaS platform for pharmaceutical field operations, handling doctor-to-employee assignment, leave and attendance at scale\n- **MR ERP System** — a React ERP tracking medical representatives: doctor visits, products mapped per visit, demo start times and durations, surfaced through analytical reports`,
-    hi: `**PharmIT Services** — Frontend Developer · Dec 2022 – Jun 2023। उनकी पहली नौकरी।\n\nदो projects:\n\n- **Field Force** — pharmaceutical field operations के लिए microservices-based SaaS platform; doctor-to-employee assignment, leave और attendance, बड़े पैमाने पर\n- **MR ERP System** — React ERP जो medical representatives को track करता है: doctor visits, हर visit के products, demo का समय और अवधि — सब analytical reports में`,
+    en: `**PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023. My first role.\n\nThree projects:\n\n- **Field Force** — a microservices-based SaaS platform for pharmaceutical field operations, handling doctor-to-employee assignment, leave and attendance at scale\n- **MR ERP System** — a React ERP tracking medical representatives: doctor visits, products mapped per visit, demo start times and durations, surfaced through analytical reports\n- **PharmIT EVA** — a sales tool for client visits, with digital presentations, YouTube video and location tracking`,
+    hi: `**PharmIT Services** — Software Engineer · Dec 2022 – Jun 2023। मेरी पहली नौकरी।\n\nतीन projects:\n\n- **Field Force** — pharmaceutical field operations के लिए microservices-based SaaS platform; doctor-to-employee assignment, leave और attendance, बड़े पैमाने पर\n- **MR ERP System** — React ERP जो medical representatives को track करता है: doctor visits, हर visit के products, demo का समय और अवधि — सब analytical reports में\n- **PharmIT EVA** — client visits के लिए sales tool: digital presentations, YouTube video और location tracking`,
   },
 
   /* ---------------- Skills & technology ---------------- */
@@ -194,8 +200,8 @@ export const KNOWLEDGE = [
       'what is he proficient in',
     ],
     keys: ['skill', 'skills', 'stack', 'technology', 'technologies', 'tech', 'framework', 'frameworks', 'tools', 'proficient', 'proficiency', 'languages', 'know', 'kaushal'],
-    en: `**Frontend Development — 10 tracked skills**\n\n*Experienced:*\n- **HTML**, **CSS**, **JavaScript**\n- **React.js**, **Next.js**, **Angular**\n- **Bootstrap**, **Tailwind**\n\n*Intermediate:*\n- **Semantic UI**, **jQuery**\n\nBeyond the list, his production work covers **Nx monorepos, SSR/SSG, RxJS, SignalR/WebSockets, microservices, REST APIs** and **multi-tenant SaaS architecture**.`,
-    hi: `**Frontend Development — 10 skills**\n\n*Experienced:*\n- **HTML**, **CSS**, **JavaScript**\n- **React.js**, **Next.js**, **Angular**\n- **Bootstrap**, **Tailwind**\n\n*Intermediate:*\n- **Semantic UI**, **jQuery**\n\nलिस्ट के अलावा, production काम में: **Nx monorepos, SSR/SSG, RxJS, SignalR/WebSockets, microservices, REST APIs** और **multi-tenant SaaS architecture**।`,
+    en: `**Frontend**\n\n*I'm experienced in all of these:*\n- **React.js**, **Next.js**, **Angular**\n- **JavaScript**, **HTML**, **CSS**\n- **Tailwind CSS**, **Bootstrap**, **Semantic UI**, **jQuery**\n\nAround that I use **Node.js, Grails, REST APIs and microservices**, **Nx monorepos, SSR/SSG, RxJS and SignalR**, and ship with **Azure DevOps, nginx, PM2, Git and GitHub**.`,
+    hi: `**Frontend**\n\n*इन सब में experienced हूँ:*\n- **React.js**, **Next.js**, **Angular**\n- **JavaScript**, **HTML**, **CSS**\n- **Tailwind CSS**, **Bootstrap**, **Semantic UI**, **jQuery**\n\nइनके अलावा: **Node.js, Grails, REST APIs, microservices**, **Nx monorepos, SSR/SSG, RxJS, SignalR**, और shipping के लिए **Azure DevOps, nginx, PM2, Git, GitHub**।`,
   },
   {
     id: 'skill-react',
@@ -206,8 +212,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['react', 'reactjs'],
     requires: ['react', 'reactjs'],
-    en: `**React.js — Experienced**, and his most-used framework.\n\nBuilt in React: **AI-Powered HRMS**, **Hire Central** (AI applicant tracking), **Abby Bot** (no-code bot builder), **NG Terminal** (shipment & cargo), **HRMS**, **Field Force** (microservices SaaS) and the **MR ERP System** — seven of the eleven.\n\nHis React work leans on modular component architectures, role-based hierarchies with granular permissions, and REST plus real-time data.`,
-    hi: `**React.js — Experienced**, और यही उनका सबसे ज़्यादा इस्तेमाल किया framework है।\n\nReact में बने: **AI-Powered HRMS**, **Hire Central** (AI applicant tracking), **Abby Bot** (no-code bot builder), **NG Terminal** (shipment व cargo), **HRMS**, **Field Force** (microservices SaaS) और **MR ERP System** — ग्यारह में से सात।\n\nउनका React काम modular component architecture, granular permissions वाली role-based hierarchy, और REST व real-time data पर टिका है।`,
+    en: `**React.js — Experienced**, and my most-used framework.\n\nBuilt in React: **AI-Powered HRMS**, **Hire Central** (AI applicant tracking), **Abby Bot** (no-code bot builder), **NG Terminal** (shipment & cargo), **HRMS**, **Field Force** (microservices SaaS) and the **MR ERP System** — seven of the ${PROJECT_COUNT}.\n\nMy React work leans on modular component architectures, role-based hierarchies with granular permissions, and REST plus real-time data.`,
+    hi: `**React.js — Experienced**, और यही मेरा सबसे ज़्यादा इस्तेमाल किया हुआ framework है।\n\nReact में बने: **AI-Powered HRMS**, **Hire Central** (AI applicant tracking), **Abby Bot** (no-code bot builder), **NG Terminal** (shipment व cargo), **HRMS**, **Field Force** (microservices SaaS) और **MR ERP System** — ${PROJECT_COUNT} में से सात।\n\nमेरा React काम modular component architecture, granular permissions वाली role-based hierarchy, और REST व real-time data पर टिका है।`,
   },
   {
     id: 'skill-nextjs',
@@ -218,8 +224,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['next', 'nextjs', 'ssr', 'ssg', 'rendering'],
     requires: ['next', 'nextjs', 'ssr', 'ssg'],
-    en: `**Next.js — Experienced.** Two production builds:\n\n- **Amply Finance** — server-rendered marketing and product site for mutual funds, loans and insurance, using SSR/SSG for SEO and fast first paint\n- **Reme** — AI-assisted expense and reimbursement platform\n\nHe also runs **Express SSR** on the Angular CRM, pairing server rendering on entry/login routes with client rendering for authenticated dashboards.`,
-    hi: `**Next.js — Experienced।** दो production builds:\n\n- **Amply Finance** — mutual funds, loans और insurance के लिए server-rendered site; SEO और तेज़ first paint के लिए SSR/SSG\n- **Reme** — AI-assisted expense व reimbursement platform\n\nAngular CRM पर वे **Express SSR** भी चलाते हैं — entry/login routes पर server rendering और authenticated dashboards पर client rendering।`,
+    en: `**Next.js — Experienced.** Two production builds:\n\n- **Amply Finance** — server-rendered marketing and product site for mutual funds, loans and insurance, using SSR/SSG for SEO and fast first paint\n- **Reme** — AI-assisted expense and reimbursement platform\n\nI also run **Express SSR** on the Angular CRM, pairing server rendering on entry/login routes with client rendering for authenticated dashboards.`,
+    hi: `**Next.js — Experienced।** दो production builds:\n\n- **Amply Finance** — mutual funds, loans और insurance के लिए server-rendered site; SEO और तेज़ first paint के लिए SSR/SSG\n- **Reme** — AI-assisted expense व reimbursement platform\n\nAngular CRM पर मैं **Express SSR** भी चलाता हूँ — entry/login routes पर server rendering और authenticated dashboards पर client rendering।`,
   },
   {
     id: 'skill-angular',
@@ -230,7 +236,7 @@ export const KNOWLEDGE = [
     ],
     keys: ['angular', 'rxjs', 'nx', 'monorepo'],
     requires: ['angular', 'rxjs', 'nx', 'monorepo'],
-    en: `**Angular — Experienced**, and what he works in day to day at Wealthmax.\n\n- **Protection & Mortgage CRM** — Angular 21 in an Nx monorepo: three role-based apps (Client Portal, Adviser CRM, Superadmin) sharing auth, domain and UI libraries behind one Express SSR process with Host-header routing, RxJS-driven state, a SignalR notification hub\n- **Wealthmax Website Revamp** — the corporate site rebuilt ground-up in Angular`,
+    en: `**Angular — Experienced**, and what I work in day to day at Wealthmax.\n\n- **Protection & Mortgage CRM** — Angular 21 in an Nx monorepo: three role-based apps (Client Portal, Adviser CRM, Superadmin) sharing auth, domain and UI libraries behind one Express SSR process with Host-header routing, RxJS-driven state, a SignalR notification hub\n- **Wealthmax Website Revamp** — the corporate site rebuilt ground-up in Angular`,
     hi: `**Angular — Experienced**, और Wealthmax में रोज़ का काम यही है।\n\n- **Protection & Mortgage CRM** — Nx monorepo में Angular 21: तीन role-based apps (Client Portal, Adviser CRM, Superadmin) जो auth, domain और UI libraries साझा करती हैं, एक ही Express SSR process के पीछे Host-header routing के साथ; RxJS state, SignalR notification hub\n- **Wealthmax Website Revamp** — corporate site पूरी तरह नए सिरे से Angular में`,
   },
   {
@@ -242,8 +248,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['css', 'html', 'tailwind', 'bootstrap', 'semantic', 'jquery', 'styling', 'responsive', 'accessible', 'accessibility'],
     requires: ['css', 'html', 'tailwind', 'bootstrap', 'semantic', 'jquery', 'styling', 'responsive', 'accessibility'],
-    en: `Styling and markup — **HTML, CSS, Bootstrap and Tailwind all at Experienced level**; **Semantic UI** and **jQuery** at Intermediate.\n\nIn practice that shows up as responsive, **accessible**, performance-optimised interfaces built mobile-first and tested across every device size, with reusable UI primitives rather than one-off styles.`,
-    hi: `Styling और markup — **HTML, CSS, Bootstrap और Tailwind — चारों Experienced level पर**; **Semantic UI** और **jQuery** Intermediate।\n\nव्यवहार में इसका मतलब: responsive, **accessible**, performance-optimised interfaces — mobile-first बने और हर device size पर टेस्ट किए, और एक-एक करके styles लिखने की जगह reusable UI primitives।`,
+    en: `Styling and markup — **HTML, CSS, Bootstrap, Tailwind, Semantic UI and jQuery, all at Experienced level**.\n\nIn practice that shows up as responsive, **accessible**, performance-optimised interfaces built mobile-first and tested across every device size, with reusable UI primitives rather than one-off styles.`,
+    hi: `Styling और markup — **HTML, CSS, Bootstrap, Tailwind, Semantic UI और jQuery — सब Experienced level पर**।\n\nव्यवहार में इसका मतलब: responsive, **accessible**, performance-optimised interfaces — mobile-first बने और हर device size पर टेस्ट किए, और एक-एक करके styles लिखने की जगह reusable UI primitives।`,
   },
   {
     id: 'ai-work',
@@ -254,8 +260,8 @@ export const KNOWLEDGE = [
       'tell me about his ai projects',
     ],
     keys: ['ai', 'artificial', 'intelligence', 'ml', 'automation', 'automated', 'parsing', 'fraud', 'chatbot', 'bot', 'llm'],
-    en: `AI is a real thread through his work, not a label:\n\n- **Resume parsing** — extracting structured candidate data from CVs (Hire Central)\n- **AI-generated job descriptions**, matched against parsed resumes for best-fit scoring\n- **Automated bot interviews**, powered by the Abby Bot engine\n- **Expense-fraud detection** — an AI validation pipeline classifying each receipt as legitimate or potentially fraudulent (Reme)\n- **No-code conversational-AI builder** — a visual node-based canvas for composing bot flows (Abby Bot)\n- **AI-driven attendance engine** in the Wealthmax HRMS\n\nHe lists **AI Integration & Automation** as one of his three services.`,
-    hi: `AI उनके काम में एक असली धारा है, सिर्फ़ label नहीं:\n\n- **Resume parsing** — CVs से structured candidate data निकालना (Hire Central)\n- **AI-generated job descriptions**, जो parsed resumes से मिलाकर best-fit scoring देती हैं\n- **Automated bot interviews**, Abby Bot engine से\n- **Expense-fraud detection** — AI validation pipeline जो हर receipt को सही या संदिग्ध बताती है (Reme)\n- **No-code conversational-AI builder** — bot flows बनाने के लिए visual node-based canvas (Abby Bot)\n- Wealthmax HRMS में **AI-driven attendance engine**\n\n**AI Integration & Automation** उनकी तीन services में से एक है।`,
+    en: `AI is a real thread through my work, not a label:\n\n- **Resume parsing** — extracting structured candidate data from CVs (Hire Central)\n- **AI-generated job descriptions**, matched against parsed resumes for best-fit scoring\n- **Automated bot interviews**, powered by the Abby Bot engine\n- **Expense-fraud detection** — an AI validation pipeline classifying each receipt as legitimate or potentially fraudulent (Reme)\n- **No-code conversational-AI builder** — a visual node-based canvas for composing bot flows (Abby Bot)\n- **AI-driven attendance engine** in the Wealthmax HRMS\n\nI list **AI Integration & Automation** as one of my three services.`,
+    hi: `AI मेरे काम में एक असली धारा है, सिर्फ़ label नहीं:\n\n- **Resume parsing** — CVs से structured candidate data निकालना (Hire Central)\n- **AI-generated job descriptions**, जो parsed resumes से मिलाकर best-fit scoring देती हैं\n- **Automated bot interviews**, Abby Bot engine से\n- **Expense-fraud detection** — AI validation pipeline जो हर receipt को सही या संदिग्ध बताती है (Reme)\n- **No-code conversational-AI builder** — bot flows बनाने के लिए visual node-based canvas (Abby Bot)\n- Wealthmax HRMS में **AI-driven attendance engine**\n\n**AI Integration & Automation** मेरी तीन services में से एक है।`,
   },
   {
     id: 'saas-architecture',
@@ -266,8 +272,8 @@ export const KNOWLEDGE = [
       'what about monorepos',
     ],
     keys: ['multi', 'tenant', 'multitenant', 'microservices', 'architecture', 'monorepo', 'scalable', 'saas', 'hierarchy'],
-    en: `Yes — it's core to his work:\n\n- **Multi-tenant SaaS** — the Protection & Mortgage CRM serves three role-based apps from one Nx monorepo with Host-header routing\n- **Microservices** — Field Force at PharmIT consumed independently deployable backend services\n- **SSR/SSG** — Express SSR for the CRM, Next.js SSR/SSG for Reme and Amply Finance\n- **Real-time** — a SignalR notification hub with REST fallback\n- **Role-based access** — configurable org hierarchies with granular permissions across HRMS, Hire Central and Reme`,
-    hi: `हाँ, यही उनके काम का core है:\n\n- **Multi-tenant SaaS** — Protection & Mortgage CRM में एक Nx monorepo से तीन role-based apps, Host-header routing के साथ\n- **Microservices** — PharmIT का Field Force independently deployable services use करता था\n- **SSR/SSG** — CRM के लिए Express SSR, Reme और Amply Finance के लिए Next.js\n- **Real-time** — SignalR notification hub, REST fallback के साथ\n- **Role-based access** — HRMS, Hire Central और Reme में configurable org hierarchy और granular permissions`,
+    en: `Yes — it's core to my work:\n\n- **Multi-tenant SaaS** — the Protection & Mortgage CRM serves three role-based apps from one Nx monorepo with Host-header routing\n- **Microservices** — Field Force at PharmIT consumed independently deployable backend services\n- **SSR/SSG** — Express SSR for the CRM, Next.js SSR/SSG for Reme and Amply Finance\n- **Real-time** — a SignalR notification hub with REST fallback\n- **Role-based access** — configurable org hierarchies with granular permissions across HRMS, Hire Central and Reme`,
+    hi: `हाँ, यही मेरे काम का core है:\n\n- **Multi-tenant SaaS** — Protection & Mortgage CRM में एक Nx monorepo से तीन role-based apps, Host-header routing के साथ\n- **Microservices** — PharmIT का Field Force independently deployable services use करता था\n- **SSR/SSG** — CRM के लिए Express SSR, Reme और Amply Finance के लिए Next.js\n- **Real-time** — SignalR notification hub, REST fallback के साथ\n- **Role-based access** — HRMS, Hire Central और Reme में configurable org hierarchy और granular permissions`,
   },
   {
     id: 'react-vs-angular',
@@ -278,8 +284,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['versus', 'prefer', 'preference', 'compare', 'comparison', 'stronger', 'strongest', 'better'],
     requires: ['react', 'angular', 'versus', 'prefer', 'compare', 'framework'],
-    en: `Both at **Experienced** level — he's not a one-framework engineer.\n\n- **React.js** carries the most volume: seven of the eleven projects, across HR, hiring, chatbot, logistics and pharma\n- **Angular** is his current day-to-day: Angular 21 + Nx on the multi-tenant CRM, plus the Wealthmax site revamp\n- **Next.js** sits alongside for server-rendered work (Amply Finance, Reme)\n\nThe portfolio doesn't state a personal preference — worth asking him.`,
-    hi: `दोनों **Experienced** level पर — वे किसी एक framework तक सीमित नहीं हैं।\n\n- **React.js** में सबसे ज़्यादा काम: ग्यारह में से सात projects — HR, hiring, chatbot, logistics और pharma में\n- **Angular** अभी रोज़ का काम: multi-tenant CRM पर Angular 21 + Nx, और Wealthmax site revamp\n- **Next.js** server-rendered काम के लिए (Amply Finance, Reme)\n\nनिजी पसंद portfolio पर नहीं लिखी — ये उनसे पूछने लायक़ सवाल है।`,
+    en: `Both at **Experienced** level — I'm not a one-framework engineer.\n\n- **React.js** carries the most volume: seven of the ${PROJECT_COUNT} projects, across HR, hiring, chatbot, logistics and pharma\n- **Angular** is my current day-to-day: Angular 21 + Nx on the multi-tenant CRM, plus the Wealthmax site revamp\n- **Next.js** sits alongside for server-rendered work (Amply Finance, Reme)\n\nI haven't written a personal favourite on this site. Ask me directly at **nekshan.kumar7@gmail.com**.`,
+    hi: `दोनों **Experienced** level पर — मैं किसी एक framework तक सीमित नहीं हूँ।\n\n- **React.js** में सबसे ज़्यादा काम: ${PROJECT_COUNT} में से सात projects — HR, hiring, chatbot, logistics और pharma में\n- **Angular** अभी रोज़ का काम: multi-tenant CRM पर Angular 21 + Nx, और Wealthmax site revamp\n- **Next.js** server-rendered काम के लिए (Amply Finance, Reme)\n\nअपनी निजी पसंद मैंने इस site पर नहीं लिखी — सीधे मुझसे पूछिए: **nekshan.kumar7@gmail.com**`,
   },
 
   /* ---------------- Projects ---------------- */
@@ -293,8 +299,8 @@ export const KNOWLEDGE = [
       'what has he shipped',
     ],
     keys: ['project', 'projects', 'portfolio', 'built', 'shipped', 'delivered', 'work', 'apps', 'products', 'kitne'],
-    en: `**11+ projects across 3 companies.**\n\n*Wealthmax Financial Advisory*\n1. **Protection & Mortgage CRM** — Angular 21, Nx, SSR, SignalR *(current)*\n2. **AI-Powered HRMS** — React.js, AI *(current)*\n3. **Amply Finance** — Next.js, SSR\n4. **Wealthmax Website Revamp** — Angular\n\n*People Central Pvt Ltd*\n5. **Hire Central** — React.js, AI\n6. **Reme** — Next.js, AI\n7. **Abby Bot** — React.js\n8. **NG Terminal** — React.js\n9. **HRMS** — React.js\n\n*PharmIT Services*\n10. **Field Force** — React.js, Microservices\n11. **MR ERP System** — React.js\n\nName any one and I'll go into detail.`,
-    hi: `**3 कंपनियों में 11+ projects।**\n\n*Wealthmax Financial Advisory*\n1. **Protection & Mortgage CRM** — Angular 21, Nx, SSR, SignalR *(चालू)*\n2. **AI-Powered HRMS** — React.js, AI *(चालू)*\n3. **Amply Finance** — Next.js, SSR\n4. **Wealthmax Website Revamp** — Angular\n\n*People Central Pvt Ltd*\n5. **Hire Central** — React.js, AI\n6. **Reme** — Next.js, AI\n7. **Abby Bot** — React.js\n8. **NG Terminal** — React.js\n9. **HRMS** — React.js\n\n*PharmIT Services*\n10. **Field Force** — React.js, Microservices\n11. **MR ERP System** — React.js\n\nकिसी का भी नाम लीजिए, मैं विस्तार से बताऊँगा।`,
+    en: `I've worked on **${PROJECT_COUNT} projects across 3 companies.**\n\n*Wealthmax Financial Advisory*\n1. **Protection & Mortgage CRM** — Angular 21, Nx, SSR, SignalR *(current)*\n2. **AI-Powered HRMS** — React.js, AI *(current)*\n3. **Amply Finance** — Next.js, SSR\n4. **Wealthmax Website Revamp** — Angular\n\n*People Central Pvt Ltd*\n5. **Hire Central** — React.js, AI\n6. **Reme** — Next.js, AI\n7. **Abby Bot** — React.js\n8. **NG Terminal** — React.js\n9. **HRMS** — React.js\n10. **JK CarMart Directory**\n\n*PharmIT Services*\n11. **Field Force** — React.js, Microservices\n12. **MR ERP System** — React.js\n13. **PharmIT EVA**\n\nName any one and I'll go into detail.`,
+    hi: `मैंने **3 कंपनियों में ${PROJECT_COUNT} projects** पर काम किया है।\n\n*Wealthmax Financial Advisory*\n1. **Protection & Mortgage CRM** — Angular 21, Nx, SSR, SignalR *(चालू)*\n2. **AI-Powered HRMS** — React.js, AI *(चालू)*\n3. **Amply Finance** — Next.js, SSR\n4. **Wealthmax Website Revamp** — Angular\n\n*People Central Pvt Ltd*\n5. **Hire Central** — React.js, AI\n6. **Reme** — Next.js, AI\n7. **Abby Bot** — React.js\n8. **NG Terminal** — React.js\n9. **HRMS** — React.js\n10. **JK CarMart Directory**\n\n*PharmIT Services*\n11. **Field Force** — React.js, Microservices\n12. **MR ERP System** — React.js\n13. **PharmIT EVA**\n\nकिसी का भी नाम लीजिए, मैं विस्तार से बताऊँगा।`,
   },
   {
     id: 'current-projects',
@@ -305,8 +311,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['ongoing', 'building', 'moment', 'live'],
     requires: ['current', 'currently', 'now', 'ongoing', 'moment', 'building', 'abhi'],
-    en: `Two builds are marked **Current**, both at Wealthmax:\n\n- **Protection & Mortgage CRM** — a multi-tenant SaaS platform digitising the end-to-end mortgage & protection advisory workflow. Angular 21 + Nx monorepo, three role-based apps, Express SSR, SignalR.\n- **AI-Powered HRMS** — an HR platform in React built around an AI-driven attendance engine, with configurable shift scheduling, break tracking, leave workflows and attendance regularization.`,
-    hi: `दो builds **Current** हैं, दोनों Wealthmax में:\n\n- **Protection & Mortgage CRM** — multi-tenant SaaS platform जो mortgage व protection advisory का पूरा workflow digital करता है। Angular 21 + Nx monorepo, तीन role-based apps, Express SSR, SignalR।\n- **AI-Powered HRMS** — React में HR platform, AI-driven attendance engine के साथ; configurable shift scheduling, break tracking, leave workflows और attendance regularization।`,
+    en: `I'm building two things right now, both at Wealthmax:\n\n- **Protection & Mortgage CRM** — a multi-tenant SaaS platform digitising the end-to-end mortgage & protection advisory workflow. Angular 21 + Nx monorepo, three role-based apps, Express SSR, SignalR.\n- **AI-Powered HRMS** — an HR platform in React built around an AI-driven attendance engine, with configurable shift scheduling, break tracking, leave workflows and attendance regularization.`,
+    hi: `मैं अभी दो चीज़ें बना रहा हूँ, दोनों Wealthmax में:\n\n- **Protection & Mortgage CRM** — multi-tenant SaaS platform जो mortgage व protection advisory का पूरा workflow digital करता है। Angular 21 + Nx monorepo, तीन role-based apps, Express SSR, SignalR।\n- **AI-Powered HRMS** — React में HR platform, AI-driven attendance engine के साथ; configurable shift scheduling, break tracking, leave workflows और attendance regularization।`,
   },
   {
     id: 'proj-crm',
@@ -352,7 +358,7 @@ export const KNOWLEDGE = [
     keys: ['revamp', 'rebuild', 'website', 'site', 'corporate', 'marketing', 'legacy'],
     requires: ['revamp', 'rebuild', 'website', 'site', 'corporate', 'marketing'],
     en: `**Wealthmax Website Revamp** — Angular\n\nA ground-up rebuild of the corporate Wealthmax website, replacing the legacy site with:\n\n- A modular, component-driven architecture\n- Reusable UI primitives\n- A responsive, performance-tuned layout`,
-    hi: `**Wealthmax Website Revamp** — Angular\n\nCorporate Wealthmax website को पूरी तरह नए सिरे से बनाया, पुरानी site की जगह:\n\n- Modular, component-driven architecture\n- Reusable UI primitives\n- Responsive, performance-tuned layout`,
+    hi: `**Wealthmax Website Revamp** — Angular\n\nमैंने corporate Wealthmax website को पूरी तरह नए सिरे से बनाया, पुरानी site की जगह:\n\n- Modular, component-driven architecture\n- Reusable UI primitives\n- Responsive, performance-tuned layout`,
   },
   {
     id: 'proj-hire-central',
@@ -438,6 +444,23 @@ export const KNOWLEDGE = [
     hi: `**MR ERP System** — React.js *(PharmIT Services)*\n\n**Medical-representative field tracking** के लिए React ERP।\n\n- Doctor visits की scheduling\n- हर visit के साथ products की mapping\n- Demo का शुरू होने का समय और अवधि दर्ज करना\n- **Analytical reports** के ज़रिए management को field performance की पूरी तस्वीर`,
   },
 
+  {
+    id: 'proj-jk-carmart',
+    ask: ['what is jk carmart', 'tell me about the car service directory'],
+    keys: ['carmart', 'car', 'automotive', 'directory'],
+    requires: ['carmart', 'automotive', 'car'],
+    en: `**JK CarMart** — a directory of car service providers with location search and feedback *(People Central)*.`,
+    hi: `**JK CarMart** — car service providers की directory, location search और feedback के साथ *(People Central)*।`,
+  },
+  {
+    id: 'proj-eva',
+    ask: ['what is pharmit eva', 'tell me about the eva sales platform'],
+    keys: ['eva', 'presentations', 'youtube'],
+    requires: ['eva'],
+    en: `**PharmIT EVA** — a sales tool for client visits, with digital presentations, YouTube video and location tracking *(PharmIT Services)*.`,
+    hi: `**PharmIT EVA** — client visits के लिए sales tool: digital presentations, YouTube video और location tracking *(PharmIT Services)*।`,
+  },
+
   /* ---------------- Services, contact, reach ---------------- */
   {
     id: 'services',
@@ -448,8 +471,8 @@ export const KNOWLEDGE = [
       'what does he help clients with',
     ],
     keys: ['service', 'services', 'offer', 'offers', 'offering', 'consult', 'consulting', 'freelance', 'engagement', 'seva'],
-    en: `Three areas:\n\n**1 · Frontend Engineering**\nProduction-grade apps in React.js, Next.js and Angular · modular component architectures that stay maintainable · responsive, accessible, performance-optimised interfaces · REST APIs and real-time data via SignalR/WebSockets.\n\n**2 · SaaS Product Development**\nMulti-tenant platforms with role-based access and org hierarchies · microservices and Nx monorepo foundations · SSR/SSG for first paint and SEO · complex business workflows turned into end-to-end products.\n\n**3 · AI Integration & Automation**\nResume parsing, document validation and fraud detection · no-code node-based tools and automated bot workflows · automating manual processes to cut overhead and human error · connecting AI services into existing products.`,
-    hi: `तीन क्षेत्र:\n\n**1 · Frontend Engineering**\nReact.js, Next.js और Angular में production-grade apps · modular component architecture जो बढ़ने पर भी maintainable रहे · responsive, accessible, performance-optimised interfaces · REST APIs और SignalR/WebSockets से real-time data।\n\n**2 · SaaS Product Development**\nRole-based access और org hierarchy वाले multi-tenant platforms · microservices और Nx monorepo की नींव · पहले paint और SEO के लिए SSR/SSG · जटिल business workflows को पूरे product में बदलना।\n\n**3 · AI Integration & Automation**\nResume parsing, document validation और fraud detection · no-code node-based tools और automated bot workflows · manual processes को automate करके overhead व ग़लतियाँ कम करना · AI services को मौजूदा products से जोड़ना।`,
+    en: `I can help in three areas:\n\n**1 · Frontend Engineering**\nProduction-grade apps in React.js, Next.js and Angular · modular component architectures that stay maintainable · responsive, accessible, performance-optimised interfaces · REST APIs and real-time data via SignalR/WebSockets.\n\n**2 · SaaS Product Development**\nMulti-tenant platforms with role-based access and org hierarchies · microservices and Nx monorepo foundations · SSR/SSG for first paint and SEO · complex business workflows turned into end-to-end products.\n\n**3 · AI Integration & Automation**\nResume parsing, document validation and fraud detection · no-code node-based tools and automated bot workflows · automating manual processes to cut overhead and human error · connecting AI services into existing products.`,
+    hi: `मैं तीन क्षेत्रों में मदद कर सकता हूँ:\n\n**1 · Frontend Engineering**\nReact.js, Next.js और Angular में production-grade apps · modular component architecture जो बढ़ने पर भी maintainable रहे · responsive, accessible, performance-optimised interfaces · REST APIs और SignalR/WebSockets से real-time data।\n\n**2 · SaaS Product Development**\nRole-based access और org hierarchy वाले multi-tenant platforms · microservices और Nx monorepo की नींव · पहले paint और SEO के लिए SSR/SSG · जटिल business workflows को पूरे product में बदलना।\n\n**3 · AI Integration & Automation**\nResume parsing, document validation और fraud detection · no-code node-based tools और automated bot workflows · manual processes को automate करके overhead व ग़लतियाँ कम करना · AI services को मौजूदा products से जोड़ना।`,
   },
   {
     id: 'contact',
@@ -462,8 +485,8 @@ export const KNOWLEDGE = [
       'how to get in touch',
     ],
     keys: ['contact', 'reach', 'email', 'mail', 'gmail', 'phone', 'number', 'mobile', 'whatsapp', 'touch', 'message', 'call', 'connect', 'sampark', 'baat'],
-    en: `Three ways, all on this page:\n\n- **Email** — [nekshan.kumar7@gmail.com](mailto:nekshan.kumar7@gmail.com)\n- **WhatsApp** — [+91 60050 86942](https://api.whatsapp.com/send?phone=+916005086942)\n- **Instagram** — [@niks_rajput_7](https://www.instagram.com/niks_rajput_7/)\n\nThere's also a **contact form** in the Contact section below — it emails him directly.\n\nEmail is the most reliable for anything professional.`,
-    hi: `तीन तरीक़े, तीनों इसी page पर:\n\n- **Email** — [nekshan.kumar7@gmail.com](mailto:nekshan.kumar7@gmail.com)\n- **WhatsApp** — [+91 60050 86942](https://api.whatsapp.com/send?phone=+916005086942)\n- **Instagram** — [@niks_rajput_7](https://www.instagram.com/niks_rajput_7/)\n\nनीचे **Contact** section में एक form भी है — वो सीधे उन्हें email भेजता है।\n\nकिसी professional बात के लिए email सबसे भरोसेमंद है।`,
+    en: `You can reach me three ways, all on this page:\n\n- **Email** — [nekshan.kumar7@gmail.com](mailto:nekshan.kumar7@gmail.com)\n- **WhatsApp** — [+91 60050 86942](https://api.whatsapp.com/send?phone=+916005086942)\n- **Instagram** — [@niks_rajput_7](https://www.instagram.com/niks_rajput_7/)\n\nThere's also a **contact form** in the Contact section below — it emails me directly.\n\nEmail is the most reliable for anything professional.`,
+    hi: `मुझ तक पहुँचने के तीन तरीक़े हैं, तीनों इसी page पर:\n\n- **Email** — [nekshan.kumar7@gmail.com](mailto:nekshan.kumar7@gmail.com)\n- **WhatsApp** — [+91 60050 86942](https://api.whatsapp.com/send?phone=+916005086942)\n- **Instagram** — [@niks_rajput_7](https://www.instagram.com/niks_rajput_7/)\n\nनीचे **Contact** section में एक form भी है — वो सीधे मुझे email भेजता है।\n\nकिसी professional बात के लिए email सबसे भरोसेमंद है।`,
   },
   {
     id: 'socials',
@@ -487,8 +510,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['resume', 'cv', 'curriculum', 'vitae', 'download', 'pdf', 'biodata'],
     requires: ['resume', 'cv', 'curriculum', 'download', 'biodata', 'pdf'],
-    en: `Yes — there's a **Download CV** button at the top of this page, next to "Let's Talk". It downloads his resume as a PDF.\n\nIf you'd rather have it emailed, ask him at **nekshan.kumar7@gmail.com**.`,
-    hi: `हाँ — इस page के ऊपर **Download CV** button है, "Let's Talk" के बग़ल में। उससे उनका resume PDF में download हो जाता है।\n\nEmail पर चाहिए तो **nekshan.kumar7@gmail.com** पर माँग लीजिए।`,
+    en: `Yes — there's a **Download CV** button at the top of this page, next to "Let's Talk". It downloads my resume as a PDF.\n\nIf you'd rather have it emailed, write to me at **nekshan.kumar7@gmail.com**.`,
+    hi: `हाँ — इस page के ऊपर **Download CV** button है, "Let's Talk" के बग़ल में। उससे मेरा resume PDF में download हो जाता है।\n\nEmail पर चाहिए तो **nekshan.kumar7@gmail.com** पर मुझे लिख दीजिए।`,
   },
 
   /* ---------------- Named gaps: on the site, this isn't stated ---------------- */
@@ -502,8 +525,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['education', 'educational', 'study', 'studied', 'college', 'university', 'degree', 'graduation', 'graduate', 'btech', 'bca', 'mca', 'school', 'qualification', 'padhai', 'shiksha'],
     requires: ['education', 'educational', 'study', 'studied', 'college', 'university', 'degree', 'graduation', 'graduate', 'btech', 'bca', 'mca', 'school', 'qualification', 'padhai', 'shiksha'],
-    en: `**His education isn't listed on this portfolio** — the site covers his professional record only, so I have nothing to quote and won't guess.\n\nHis **resume** may well have it: there's a Download CV button at the top of this page. Otherwise he'll tell you directly at **nekshan.kumar7@gmail.com**.`,
-    hi: `**उनकी पढ़ाई इस portfolio पर नहीं दी गई** — site सिर्फ़ professional record दिखाती है, इसलिए मेरे पास बताने को कुछ नहीं है और मैं अंदाज़ा नहीं लगाऊँगा।\n\nउनके **resume** में शायद हो — इस page के ऊपर Download CV button है। या फिर वे ख़ुद बता देंगे: **nekshan.kumar7@gmail.com**।`,
+    en: `I did my **B.Tech in Computer Science** from the **Model Institute of Engineering and Technology**, 2017 – 2021.`,
+    hi: `मैंने **B.Tech, Computer Science** किया है — **Model Institute of Engineering and Technology**, 2017 – 2021।`,
   },
   {
     id: 'gap-location',
@@ -515,8 +538,8 @@ export const KNOWLEDGE = [
     ],
     keys: ['location', 'based', 'city', 'live', 'lives', 'country', 'relocate', 'relocation', 'remote', 'remotely', 'onsite', 'hybrid', 'shehar', 'jagah'],
     requires: ['location', 'based', 'city', 'live', 'lives', 'country', 'relocate', 'relocation', 'remote', 'remotely', 'onsite', 'hybrid', 'shehar'],
-    en: `**His location isn't stated on this portfolio**, so I'd only be guessing.\n\nThe one signal on the site is an Indian phone number (+91) on the WhatsApp contact — which is not the same as knowing where he's based or what he'd consider.\n\nWorth asking him outright: **nekshan.kumar7@gmail.com**`,
-    hi: `**उनकी location इस portfolio पर नहीं लिखी**, तो मैं सिर्फ़ अंदाज़ा ही लगाऊँगा।\n\nSite पर एक ही संकेत है — WhatsApp contact पर भारतीय नंबर (+91)। लेकिन इससे ये तय नहीं होता कि वे कहाँ रहते हैं या किस तरह काम करना चाहेंगे।\n\nये सीधे उनसे पूछना बेहतर है: **nekshan.kumar7@gmail.com**`,
+    en: `I'm based in **Jammu & Kashmir, India**.\n\nI haven't said on this site whether I'd relocate or work remotely, so ask me directly: **nekshan.kumar7@gmail.com**`,
+    hi: `मैं **Jammu & Kashmir, India** में रहता हूँ।\n\nRelocation या remote काम के बारे में मैंने यहाँ नहीं लिखा, तो सीधे मुझसे पूछिए: **nekshan.kumar7@gmail.com**`,
   },
   {
     id: 'gap-terms',
@@ -528,15 +551,15 @@ export const KNOWLEDGE = [
     ],
     keys: ['salary', 'ctc', 'compensation', 'pay', 'package', 'rate', 'rates', 'charge', 'cost', 'notice', 'period', 'availability', 'joining', 'budget', 'paisa', 'vetan'],
     requires: ['salary', 'ctc', 'compensation', 'pay', 'package', 'rate', 'rates', 'charge', 'cost', 'notice', 'joining', 'budget', 'paisa', 'vetan'],
-    en: `**Commercial terms aren't on this portfolio** — no salary expectation, no notice period, no rates. I won't put numbers in his mouth.\n\nThose are a direct conversation: **nekshan.kumar7@gmail.com**, or the contact form below.\n\nWhat I can tell you is that the site header reads **available for work**.`,
-    hi: `**Salary, notice period या rates — इनमें से कुछ भी इस portfolio पर नहीं है।** मैं उनकी तरफ़ से कोई आँकड़ा नहीं बताऊँगा।\n\nये सीधी बातचीत का मामला है: **nekshan.kumar7@gmail.com**, या नीचे दिया contact form।\n\nइतना ज़रूर बता सकता हूँ कि site के header पर **available for work** लिखा है।`,
+    en: `I don't put **salary, notice period or rates** on this site, and as my AI version I won't guess at numbers.\n\nLet's talk about it directly: **nekshan.kumar7@gmail.com**, or the contact form below. I'm currently **available for work**.`,
+    hi: `**Salary, notice period या rates** मैंने इस site पर नहीं लिखे, और AI version होने के नाते मैं अंदाज़ा नहीं लगाऊँगा।\n\nइस पर सीधे बात करते हैं: **nekshan.kumar7@gmail.com**, या नीचे दिया contact form। मैं अभी **available for work** हूँ।`,
   },
 ]
 
 /* ---- Small talk ----------------------------------------------------------
- * Register note: NIKS AI speaks the way a senior colleague of Nekshan's would
- * on his behalf — composed, specific, and moving the conversation forward.
- * No exclamation-mark cheer, no "I'm just an AI" hedging, no filler.
+ * Register note: NIKS AI speaks as Nekshan, in the first person, but always
+ * says it is his AI version when asked who it is. Composed and specific: no
+ * exclamation-mark cheer, no filler.
  * -------------------------------------------------------------------------- */
 
 export const SMALLTALK = [
@@ -549,16 +572,16 @@ export const SMALLTALK = [
       'are you an ai or a human',
       'what is your name',
     ],
-    keys: ['who', 'are', 'you', 'your', 'yourself', 'bot', 'robot', 'human', 'real', 'name', 'niks', 'tum'],
-    en: `I'm **NIKS AI** — the assistant that speaks for Nekshan Kumar's portfolio.\n\nI'm not Nekshan himself. What I can do is give you his record accurately: the roles he's held, the stack he builds in, and the products he's shipped. Everything I say is drawn from this site, so you can quote it.`,
-    hi: `मैं **NIKS AI** हूँ — नेक्शन कुमार के portfolio की तरफ़ से बात करने वाला assistant।\n\nमैं ख़ुद नेक्शन नहीं हूँ। मेरा काम है उनका record सही-सही आपके सामने रखना: उनकी roles, उनका stack, और वे products जो उन्होंने ship किए हैं। जो भी बताता हूँ, इसी site से आता है — आप उसे भरोसे से इस्तेमाल कर सकते हैं।`,
+    keys: ['who', 'are', 'you', 'your', 'ai', 'bot', 'robot', 'human', 'real', 'name', 'niks', 'tum'],
+    en: `I'm **NIKS AI**, the AI version of Nekshan Kumar.\n\nI talk the way he'd show you around himself, but I'm not him live. My answers were written in advance from this portfolio, so I don't make things up. To talk to the real Nekshan, write to **nekshan.kumar7@gmail.com**.`,
+    hi: `मैं **NIKS AI** हूँ — नेक्शन कुमार का AI version।\n\nमैं आपको portfolio वैसे ही दिखाता हूँ जैसे वे ख़ुद दिखाते, पर मैं live नेक्शन नहीं हूँ। मेरे जवाब इसी portfolio से पहले से लिखे गए हैं, इसलिए मैं कुछ मनगढ़ंत नहीं बोलता। असली नेक्शन से बात करनी हो तो **nekshan.kumar7@gmail.com** पर लिखिए।`,
   },
   {
     id: 'how-are-you',
     ask: ['how are you', 'how is it going', 'whats up', 'how do you do'],
     keys: ['how', 'are', 'you', 'fine', 'going', 'doing', 'kaise', 'haal'],
-    en: `I'm well, thank you — and ready when you are.\n\nMost people start with Nekshan's experience, his technical stack, or a particular project. Any of those works.`,
-    hi: `मैं ठीक हूँ, शुक्रिया — और आपके लिए तैयार हूँ।\n\nज़्यादातर लोग नेक्शन के अनुभव, उनके stack, या किसी एक project से शुरू करते हैं। आप इनमें से कुछ भी पूछ सकते हैं।`,
+    en: `I'm doing well, thanks for asking.\n\nWant me to **walk you through the portfolio**? Or ask me about my experience, my stack or any project.`,
+    hi: `मैं ठीक हूँ, शुक्रिया।\n\nक्या मैं आपको **पूरा portfolio दिखाऊँ**? या मेरे अनुभव, stack या किसी project के बारे में पूछिए।`,
   },
   {
     id: 'hear-check',
@@ -584,22 +607,22 @@ export const SMALLTALK = [
       'how does this work',
     ],
     keys: ['can', 'do', 'you', 'help', 'capabilities', 'ask', 'know', 'options', 'madad'],
-    en: `I can walk you through Nekshan's professional record:\n\n- **Background** — who he is and how much experience he carries\n- **Career walkthrough** — the full arc, company by company\n- **Companies** — Wealthmax, People Central, PharmIT\n- **Technical stack** — React, Next.js, Angular and what sits around them\n- **Projects** — any of the 11+, by name\n- **Services** he takes on, and **how to reach him**\n\nType or speak — and I'll follow you into Hindi if you'd prefer. Say **"clear chat"** any time to wipe the history.`,
-    hi: `मैं आपको नेक्शन का पूरा professional record दिखा सकता हूँ:\n\n- **Background** — वे कौन हैं और कितने साल का अनुभव रखते हैं\n- **पूरा सफ़र** — कंपनी दर कंपनी\n- **कंपनियाँ** — Wealthmax, People Central, PharmIT\n- **Technical stack** — React, Next.js, Angular और उसके साथ का सब कुछ\n- **Projects** — 11+ में से किसी का भी नाम लेकर\n- **Services** जो वे लेते हैं, और **उन तक कैसे पहुँचें**\n\nTyping कीजिए या बोलिए — हिंदी में पूछेंगे तो हिंदी में जवाब मिलेगा। History मिटानी हो तो कभी भी कहिए **"chat clear karo"**।`,
+    en: `Say **"walk me through the portfolio"** and I'll show you around, section by section.\n\nOr ask me about:\n\n- **My background** and how much experience I have\n- **Companies** — Wealthmax, People Central, PharmIT\n- **My stack** — React, Next.js, Angular and what sits around them\n- **Projects** — any of the ${PROJECT_COUNT}, by name\n- **Services** I offer, and **how to reach me**\n\nType or speak, in English or Hindi. Say **"clear chat"** any time to wipe the history.`,
+    hi: `कहिए **"portfolio दिखाओ"** और मैं आपको एक-एक section दिखाऊँगा।\n\nया इनके बारे में पूछिए:\n\n- **मेरा background** और मेरा अनुभव\n- **कंपनियाँ** — Wealthmax, People Central, PharmIT\n- **मेरा stack** — React, Next.js, Angular और उसके साथ का सब कुछ\n- **Projects** — ${PROJECT_COUNT} में से किसी का भी नाम लेकर\n- **Services** जो मैं देता हूँ, और **मुझ तक कैसे पहुँचें**\n\nTyping कीजिए या बोलिए, हिंदी या English में। History मिटानी हो तो कहिए **"chat clear karo"**।`,
   },
   {
     id: 'thanks',
     ask: ['thanks', 'thank you', 'thanks a lot', 'appreciate it', 'cool thanks'],
     keys: ['thanks', 'thank', 'thankyou', 'shukriya', 'dhanyavad'],
-    en: `My pleasure. If there's anything further on Nekshan's work, I'm right here.`,
-    hi: `खुशी हुई। नेक्शन के काम के बारे में और कुछ जानना हो, तो मैं यहीं हूँ।`,
+    en: `My pleasure. If you want to know anything else about my work, just ask.`,
+    hi: `खुशी हुई। मेरे काम के बारे में और कुछ जानना हो, तो पूछ लीजिए।`,
   },
   {
     id: 'bye',
     ask: ['bye', 'goodbye', 'see you', 'thats all', 'that is all'],
     keys: ['bye', 'goodbye', 'later', 'alvida', 'namaskar'],
-    en: `Thank you for your time.\n\nIf you'd like to take it further with Nekshan directly, he's at **nekshan.kumar7@gmail.com**.`,
-    hi: `आपके समय के लिए धन्यवाद।\n\nआगे की बात सीधे नेक्शन से करनी हो, तो वे **nekshan.kumar7@gmail.com** पर उपलब्ध हैं।`,
+    en: `Thanks for stopping by.\n\nIf you'd like to talk further, write to me at **nekshan.kumar7@gmail.com**.`,
+    hi: `यहाँ आने के लिए धन्यवाद।\n\nआगे बात करनी हो, तो मुझे **nekshan.kumar7@gmail.com** पर लिखिए।`,
   },
   {
     id: 'hire-interest',
@@ -610,8 +633,8 @@ export const SMALLTALK = [
       'is he open to opportunities',
     ],
     keys: ['hire', 'available', 'hiring', 'job', 'opportunity', 'opening', 'vacancy', 'naukri'],
-    en: `He is open to opportunities — the header on this site reads **available for work**.\n\nThe most direct route is email: **nekshan.kumar7@gmail.com**, or the contact form further down this page.\n\nOn notice period, compensation or location, I'd rather not speculate — those are worth raising with him directly.`,
-    hi: `वे नए अवसरों के लिए खुले हैं — इस site के header पर **available for work** लिखा है।\n\nसबसे सीधा रास्ता email है: **nekshan.kumar7@gmail.com**, या इसी page पर नीचे दिया contact form।\n\nNotice period, compensation या location के बारे में मैं अंदाज़ा नहीं लगाऊँगा — ये बातें सीधे उनसे पूछना बेहतर है।`,
+    en: `Yes, I'm **available for work**.\n\nThe quickest way is email: **nekshan.kumar7@gmail.com**, or the contact form further down this page.\n\nNotice period and compensation are best discussed with me directly.`,
+    hi: `हाँ, मैं **available for work** हूँ।\n\nसबसे सीधा रास्ता email है: **nekshan.kumar7@gmail.com**, या इसी page पर नीचे दिया contact form।\n\nNotice period और compensation पर सीधे मुझसे बात करना बेहतर है।`,
   },
 ]
 
@@ -641,15 +664,15 @@ export const COMMANDS = [
       'नई चैट शुरू करो', 'फिर से शुरू करो',
     ],
     done: {
-      en: `Done — history cleared. We're starting fresh.\n\nAsk me anything about Nekshan's experience, stack or projects.`,
-      hi: `हो गया — history साफ़ कर दी। हम नए सिरे से शुरू कर रहे हैं।\n\nनेक्शन के अनुभव, stack या projects के बारे में कुछ भी पूछिए।`,
+      en: `Done — history cleared. We're starting fresh.\n\nAsk me anything about my experience, stack or projects.`,
+      hi: `हो गया — history साफ़ कर दी। हम नए सिरे से शुरू कर रहे हैं।\n\nमेरे अनुभव, stack या projects के बारे में कुछ भी पूछिए।`,
     },
   },
 ]
 
 export const FALLBACK = {
-  en: `That's outside what I can speak to with any confidence, so I won't guess.\n\nWhat I do hold is this portfolio: Nekshan's roles, his technical stack, his project work, the services he takes on, and his contact details. Any of those, ask away.\n\nFor anything beyond that, he answers directly at **nekshan.kumar7@gmail.com**.`,
-  hi: `इस बारे में मैं भरोसे से कुछ नहीं कह सकता, इसलिए अंदाज़ा नहीं लगाऊँगा।\n\nमेरे पास इस portfolio की जानकारी है: नेक्शन की roles, उनका technical stack, उनके projects, जो services वे लेते हैं, और उनका contact। इनमें से कुछ भी पूछिए।\n\nबाकी किसी भी बात के लिए वे ख़ुद **nekshan.kumar7@gmail.com** पर जवाब देते हैं।`,
+  en: `I haven't covered that on this site, so I won't guess.\n\nAsk me about my roles, my stack, my projects, my services or how to reach me. For anything else, write to me at **nekshan.kumar7@gmail.com**.`,
+  hi: `इसके बारे में मैंने इस site पर नहीं लिखा, इसलिए अंदाज़ा नहीं लगाऊँगा।\n\nमेरी roles, stack, projects, services या contact के बारे में पूछिए। बाकी किसी भी बात के लिए मुझे **nekshan.kumar7@gmail.com** पर लिखिए।`,
 }
 
 /**
@@ -658,35 +681,35 @@ export const FALLBACK = {
  * speech recognition has mangled the words.
  */
 export const NEAR_MISS = {
-  en: (topic) => `I didn't quite catch that, so I won't guess at an answer.\n\nIf you meant **${topic}**, say so and I'll give you the full picture. Otherwise, try naming a company, a project, or the part of his background you're after.`,
-  hi: (topic) => `मैं ठीक से समझ नहीं पाया, इसलिए अंदाज़ा नहीं लगाऊँगा।\n\nअगर आपका मतलब **${topic}** से था, तो बता दीजिए — मैं पूरी जानकारी दूँगा। वरना किसी कंपनी, project, या उनके background के उस हिस्से का नाम लीजिए जो आप जानना चाहते हैं।`,
+  en: (topic) => `I didn't quite catch that, so I won't guess at an answer.\n\nIf you meant **${topic}**, say so and I'll give you the full picture. Otherwise, try naming a company, a project, or the part of my background you're after.`,
+  hi: (topic) => `मैं ठीक से समझ नहीं पाया, इसलिए अंदाज़ा नहीं लगाऊँगा।\n\nअगर आपका मतलब **${topic}** से था, तो बता दीजिए — मैं पूरी जानकारी दूँगा। वरना किसी कंपनी, project, या मेरे background के उस हिस्से का नाम लीजिए जो आप जानना चाहते हैं।`,
 }
 
 /** Human-readable topic labels, for NEAR_MISS prompts. */
 export const TOPIC_LABELS = {
   en: {
-    intro: 'who Nekshan is',
-    'current-role': 'his current role',
-    companies: 'the companies he has worked at',
-    'experience-years': 'how much experience he has',
-    walkthrough: 'a walkthrough of his career',
-    domains: 'the industries he has worked in',
-    leadership: 'his leadership experience',
-    'team-size': 'the size of the team he leads',
-    strengths: 'what he is strongest at',
-    'co-wealthmax': 'his work at Wealthmax',
-    'co-people-central': 'his work at People Central',
-    'co-pharmit': 'his work at PharmIT',
-    skills: 'his technical skills',
-    'skill-react': 'his React work',
-    'skill-nextjs': 'his Next.js work',
-    'skill-angular': 'his Angular work',
-    'skill-styling': 'his CSS and styling skills',
-    'ai-work': 'his AI work',
-    'saas-architecture': 'his SaaS architecture work',
+    intro: 'who I am',
+    'current-role': 'my current role',
+    companies: 'the companies I have worked at',
+    'experience-years': 'how much experience I have',
+    walkthrough: 'a walkthrough of my career',
+    domains: 'the industries I have worked in',
+    leadership: 'my leadership experience',
+    'team-size': 'the size of the team I lead',
+    strengths: 'what I am strongest at',
+    'co-wealthmax': 'my work at Wealthmax',
+    'co-people-central': 'my work at People Central',
+    'co-pharmit': 'my work at PharmIT',
+    skills: 'my technical skills',
+    'skill-react': 'my React work',
+    'skill-nextjs': 'my Next.js work',
+    'skill-angular': 'my Angular work',
+    'skill-styling': 'my CSS and styling skills',
+    'ai-work': 'my AI work',
+    'saas-architecture': 'my SaaS architecture work',
     'react-vs-angular': 'React versus Angular',
-    'projects-list': 'his full project list',
-    'current-projects': 'what he is building right now',
+    'projects-list': 'my full project list',
+    'current-projects': 'what I am building right now',
     'proj-crm': 'the Protection & Mortgage CRM',
     'proj-hrms-ai': 'the AI-Powered HRMS',
     'proj-amply': 'Amply Finance',
@@ -698,37 +721,39 @@ export const TOPIC_LABELS = {
     'proj-hrms-pc': 'the HRMS at People Central',
     'proj-field-force': 'Field Force',
     'proj-mr-erp': 'the MR ERP System',
-    services: 'the services he offers',
-    contact: 'how to contact him',
-    socials: 'his social profiles',
-    resume: 'his resume',
-    'gap-education': 'his education',
-    'gap-location': 'where he is based',
+    'proj-jk-carmart': 'JK CarMart',
+    'proj-eva': 'PharmIT EVA',
+    services: 'the services I offer',
+    contact: 'how to contact me',
+    socials: 'my social profiles',
+    resume: 'my resume',
+    'gap-education': 'my education',
+    'gap-location': 'where I am based',
     'gap-terms': 'salary and notice period',
   },
   hi: {
-    intro: 'नेक्शन कौन हैं',
-    'current-role': 'उनकी मौजूदा role',
-    companies: 'उन्होंने किन कंपनियों में काम किया',
-    'experience-years': 'उनके पास कितना अनुभव है',
-    walkthrough: 'उनके पूरे करियर का सफ़र',
+    intro: 'मैं कौन हूँ',
+    'current-role': 'मेरी मौजूदा role',
+    companies: 'मैंने किन कंपनियों में काम किया',
+    'experience-years': 'मेरे पास कितना अनुभव है',
+    walkthrough: 'मेरे पूरे करियर का सफ़र',
     domains: 'किन industries में काम किया',
-    leadership: 'उनका leadership अनुभव',
-    'team-size': 'उनकी team का size',
-    strengths: 'उनकी सबसे बड़ी ख़ूबियाँ',
-    'co-wealthmax': 'Wealthmax में उनका काम',
-    'co-people-central': 'People Central में उनका काम',
-    'co-pharmit': 'PharmIT में उनका काम',
-    skills: 'उनकी technical skills',
-    'skill-react': 'उनका React काम',
-    'skill-nextjs': 'उनका Next.js काम',
-    'skill-angular': 'उनका Angular काम',
-    'skill-styling': 'उनकी CSS और styling skills',
-    'ai-work': 'उनका AI काम',
-    'saas-architecture': 'उनका SaaS architecture काम',
+    leadership: 'मेरा leadership अनुभव',
+    'team-size': 'मेरी team का size',
+    strengths: 'मेरी सबसे बड़ी ख़ूबियाँ',
+    'co-wealthmax': 'Wealthmax में मेरा काम',
+    'co-people-central': 'People Central में मेरा काम',
+    'co-pharmit': 'PharmIT में मेरा काम',
+    skills: 'मेरी technical skills',
+    'skill-react': 'मेरा React काम',
+    'skill-nextjs': 'मेरा Next.js काम',
+    'skill-angular': 'मेरा Angular काम',
+    'skill-styling': 'मेरी CSS और styling skills',
+    'ai-work': 'मेरा AI काम',
+    'saas-architecture': 'मेरा SaaS architecture काम',
     'react-vs-angular': 'React बनाम Angular',
-    'projects-list': 'उनके सारे projects',
-    'current-projects': 'वे अभी क्या बना रहे हैं',
+    'projects-list': 'मेरे सारे projects',
+    'current-projects': 'मैं अभी क्या बना रहा हूँ',
     'proj-crm': 'Protection & Mortgage CRM',
     'proj-hrms-ai': 'AI-Powered HRMS',
     'proj-amply': 'Amply Finance',
@@ -740,17 +765,19 @@ export const TOPIC_LABELS = {
     'proj-hrms-pc': 'People Central का HRMS',
     'proj-field-force': 'Field Force',
     'proj-mr-erp': 'MR ERP System',
-    services: 'वे कौन-सी services देते हैं',
-    contact: 'उनसे संपर्क कैसे करें',
-    socials: 'उनके social profiles',
-    resume: 'उनका resume',
-    'gap-education': 'उनकी पढ़ाई',
-    'gap-location': 'वे कहाँ रहते हैं',
+    'proj-jk-carmart': 'JK CarMart',
+    'proj-eva': 'PharmIT EVA',
+    services: 'मैं कौन-सी services देता हूँ',
+    contact: 'मुझसे संपर्क कैसे करें',
+    socials: 'मेरे social profiles',
+    resume: 'मेरा resume',
+    'gap-education': 'मेरी पढ़ाई',
+    'gap-location': 'मैं कहाँ रहता हूँ',
     'gap-terms': 'salary और notice period',
   },
 }
 
 export const GREETING = {
-  en: `Hello — good to have you here.\n\nI'm **NIKS AI**, and I cover Nekshan Kumar's professional record: his experience, his technical stack and the products he's shipped. Where would you like to start?`,
-  hi: `नमस्ते — आपका यहाँ आना अच्छा लगा।\n\nमैं **NIKS AI** हूँ, और मैं नेक्शन कुमार का professional record संभालता हूँ: उनका अनुभव, उनका technical stack, और वे products जो उन्होंने ship किए हैं। कहाँ से शुरू करें?`,
+  en: `Hi, good to have you here.\n\nI'm **NIKS AI**, the AI version of Nekshan. Say **"walk me through the portfolio"** and I'll show you around, or ask me anything about my work.`,
+  hi: `नमस्ते, आपका यहाँ आना अच्छा लगा।\n\nमैं **NIKS AI** हूँ, नेक्शन का AI version। कहिए **"portfolio दिखाओ"** और मैं आपको सब दिखाऊँगा, या मेरे काम के बारे में कुछ भी पूछिए।`,
 }
